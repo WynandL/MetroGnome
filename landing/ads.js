@@ -94,7 +94,7 @@
   slots.forEach(function (slot, i) {
     var house = houseChoices[i % houseChoices.length];
     slot.innerHTML =
-      '<span class="ad-label">Advertisement</span>' +
+      '<span class="ad-label">More free tools</span>' +
       '<a class="ad-house" href="' + house.href + '">' +
         '<span class="ad-house-shot" style="background-image:url(/tools/img/' + house.img + '.webp);background-position:50% ' + house.pos + '"></span>' +
         '<span class="ad-house-badge">Free tool</span>' +
@@ -128,6 +128,13 @@
     ins.setAttribute('data-ad-client', CLIENT);
     ins.setAttribute('data-ad-slot', unit);
     slot.appendChild(ins);
+    /* house cards are our own links: label them "More free tools", and only say
+       "Advertisement" once AdSense has actually filled the unit (AdSense audit, 2026-11-22) */
+    if ('MutationObserver' in window) new MutationObserver(function () {
+      if (ins.getAttribute('data-ad-status') !== 'filled') return;
+      var lab = slot.querySelector('.ad-label');
+      if (lab) lab.textContent = 'Advertisement';
+    }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
     requestLib();
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
   }
