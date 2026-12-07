@@ -234,3 +234,8 @@
 - Vercel Web Analytics added to every page (was on 2 of 49).
 - Every Play link now carries referrer=utm_source=website&utm_campaign=<page> so Play Console shows which pages bring installs.
 - New seasonal guide /blog/new-instrument-first-two-weeks-practice.html (Christmas new-instrument searches), linked from the blog index, homepage Latest guides and sitemap. Run indexnow.py from a normal machine.
+
+## 2026-12-07: New instrument starter guide
+- New /blog/new-instrument-starter-guide.html ("New Instrument Starter Guide: Tune It, Practise in Time, and Track Your Progress"). Timeless title, H1, slug, meta, OG/Twitter and FAQ; the Christmas angle lives only in body copy (first paragraph under the intro, "A holiday tip" callout) so it can be swapped for another season without touching anything indexed.
+- Distinct from the 30 Nov two-week plan: this one is the first-day setup (tune by tuner or by ear with the drone, string notes per instrument, rhythm test baseline, 60 BPM metronome, tap tempo + half speed, speed trainer, then the app for practice timer/streak, Groove Check, Gnotes). The two link to each other both ways.
+- Article + FAQPage (5 visible questions). Blog index card (count now 21, was stale at 19), homepage Latest guides, sitemap (/ and /blog/ lastmod bumped). Play UTM utm_campaign=blog-new-instrument-starter-guide. Request indexing in GSC; run indexnow.py from a normal machine.
