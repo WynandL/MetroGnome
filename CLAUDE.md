@@ -2,6 +2,8 @@
 
 Guidance for Claude Code in this repository. Rules here are the ones that block a plausible wrong fix; history and measurements live in git (the full pre-trim file is commit `c22a109`) and in code KDoc.
 
+> **Branch rule (Wynand, 2026-12-07): this branch is for the app only. Never do website work here.** The website (`landing/`, `seo_context.md`, `seo_reports/`) lives on `master` and is committed on `master` only. If a task touches the website, switch to `master` first. See "Website" below.
+
 ## Build Commands
 
 ```bash
