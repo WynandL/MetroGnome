@@ -2,6 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## READ FIRST: which branch is for what (Wynand's rule, 2026-12-07)
+
+- **`master` is the website, and only the website.** All website work (`landing/`, `seo_context.md`, `seo_reports/`) is committed on `master`, always, and nowhere else. Vercel deploys `master`.
+- **App work lives on the latest version branch** (`v7.0` on 2026-12-07; run `git ls-remote --heads origin` and take the highest `vN.0`). Never do website work on a version branch, and never do app work on `master`.
+- **`app/` on `master` is a stale snapshot (v3.0).** Do not read it for app facts and do not edit it. When site copy describes the app, check the claim read-only against the latest version branch (e.g. `git show origin/v7.0:app/src/main/java/...`).
+- Everything below this section describes the app as it was at v3.0 and is kept for history only; the current app's own CLAUDE.md is on the latest version branch.
+
 ## Build Commands
 
 ```bash
