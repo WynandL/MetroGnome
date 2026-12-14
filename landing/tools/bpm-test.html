@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPM Test: Can You Guess the Tempo by Ear? - Metro Gnome</title>
+  <meta name="description" content="Free BPM test and tempo ear game. Hear five beats at random tempos, guess each BPM, and see how close your sense of tempo is, with a score out of 100. No sign-up, runs in your browser.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/webp" href="/favicon.webp">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://metrognome.co.za/tools/bpm-test.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BPM Test: Can You Guess the Tempo by Ear? - Metro Gnome">
+  <meta property="og:description" content="Hear a beat, guess the BPM. Five rounds, a score out of 100. How good is your sense of tempo?">
+  <meta property="og:url" content="https://metrognome.co.za/tools/bpm-test.html">
+  <meta property="og:image" content="https://metrognome.co.za/metro.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="BPM Test: Can You Guess the Tempo by Ear? - Metro Gnome">
+  <meta name="twitter:description" content="Hear a beat, guess the BPM. Five rounds, a score out of 100.">
+  <meta name="twitter:image" content="https://metrognome.co.za/metro.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BPM Test: Can You Guess the Tempo by Ear?",
+  "url": "https://metrognome.co.za/tools/bpm-test.html",
+  "applicationCategory": "MusicApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free browser BPM test. It plays a beat at five random tempos between 60 and 180 BPM; you guess each tempo by ear and get a score out of 100 from how close each guess was.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Metro Gnome",
+    "url": "https://metrognome.co.za/"
+  }
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a BPM test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A BPM test checks how well you can judge a tempo by ear. You hear a beat at a random tempo, name its beats per minute without tapping or counting against a clock, and the test scores how close you were."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How close is a good guess?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Within 5% is very good: that is 114 to 126 BPM for a 120 BPM beat. Within 10% is a solid, usable sense of tempo. Most people are further out at first, especially on very slow and very fast beats."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I get better at guessing tempo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Learn a few landmarks and compare against them. A clock's second hand ticks at 60 BPM, so 120 BPM is two beats per tick. From there, decide whether a beat feels faster or slower than a landmark and by roughly how much."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I find the BPM of a song with this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This test plays its own beats. To measure a real song, use the tap tempo BPM finder: tap along to the song and it shows the tempo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the BPM test free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It runs entirely in your browser, needs no download, account or payment, and nothing is uploaded."
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://metrognome.co.za/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://metrognome.co.za/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BPM Test",
+      "item": "https://metrognome.co.za/tools/bpm-test.html"
+    }
+  ]
+}
+  </script>
+
+  <script id="ads-gate">document.documentElement.className+=/Android/i.test(navigator.userAgent)?' is-android':' ads-on'</script>
+  <link rel="stylesheet" href="../blog/style.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    .guess-wrap{max-width:420px;margin:18px auto 6px;text-align:center}
+    .guess-wrap label{display:block;font-size:.9rem;opacity:.8;margin-bottom:8px}
+    .guess-row{display:flex;align-items:center;gap:10px;justify-content:center}
+    .guess-row input[type=range]{flex:1}
+    .step-btn{min-width:44px;min-height:44px;border-radius:12px}
+    .round-list{list-style:none;padding:0;margin:14px auto 0;max-width:420px;font-variant-numeric:tabular-nums}
+    .round-list li{font-size:.95rem;text-align:left;display:flex;justify-content:space-between;gap:10px;padding:6px 4px;border-bottom:1px solid rgba(127,127,127,.25)}
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Primary">
+    <div class="inner">
+      <a href="/" class="brand">
+        <img src="/metro.png" alt="" width="28" height="28">
+        <span>Home</span>
+      </a>
+      <div class="nav-links">
+        <a href="/tools/" aria-current="true">Tools</a>
+        <a href="/blog/">Guides</a>
+        <a href="/about.html">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">&rsaquo;</span>
+      <a href="/tools/">Tools</a>
+      <span class="sep">&rsaquo;</span>
+      <span>BPM Test</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="post-meta">
+        <span class="post-category">Free tool</span>
+        <span>Takes a minute</span>
+        <span>Nothing leaves your device</span>
+      </div>
+      <h1>BPM Test: Can You Guess the Tempo by Ear?</h1>
+      <p class="article-intro">
+        Hear a beat, guess its BPM. This free tempo ear test plays five beats at random tempos between 60 and 180 beats per minute. Set your guess for each one, and see how close your sense of tempo really is, with a score out of 100.
+      </p>
+    </header>
+
+    <section class="tool-panel" aria-label="Interactive BPM guessing test">
+      <div class="metro-wrap">
+        <img id="metroImg" src="/metro.png" alt="Metro the gnome, bobs on every beat">
+      </div>
+
+      <div class="bpm-readout" id="mainReadout">--</div>
+      <div class="bpm-unit" id="mainUnit">tempo score</div>
+      <div class="marking" id="statusLabel">Five beats. Guess each tempo.</div>
+      <div class="best-line" id="bestLine" aria-live="polite"></div>
+
+      <div class="guess-wrap" id="guessWrap" hidden>
+        <label for="guess">Your guess: <strong><span id="guessOut">120</span> BPM</strong></label>
+        <div class="guess-row">
+          <button class="btn-ghost step-btn" type="button" id="minus" aria-label="Lower guess by 1 BPM">&minus;</button>
+          <input type="range" id="guess" min="40" max="220" step="1" value="120">
+          <button class="btn-ghost step-btn" type="button" id="plus" aria-label="Raise guess by 1 BPM">+</button>
+        </div>
+      </div>
+
+      <button class="tap-pad" id="mainBtn" type="button">START TEST</button>
+
+      <div class="tool-controls">
+        <button class="btn-ghost" id="replayBtn" type="button" hidden>Play the beat again</button>
+      </div>
+
+      <ol class="round-list" id="rounds" aria-live="polite"></ol>
+      <p class="verdict" id="verdict" hidden></p>
+
+      <p class="tool-hint">No tapping, no counting against a clock: just your ear. Arrow keys nudge your guess, <kbd>Enter</kbd> locks it in.</p>
+    </section>
+
+    <nav class="tool-next" aria-label="More free tests and tools">
+      <span class="tn-label">Try next</span>
+      <a class="preset-chip" href="/tools/rhythm-timing-test.html">Rhythm test</a>
+      <a class="preset-chip" href="/tools/steady-tempo-test.html">Steady tempo test</a>
+      <a class="preset-chip" href="/tools/rushing-or-dragging-test.html">Rushing or dragging</a>
+      <a class="preset-chip" href="/tools/tap-tempo-bpm-finder.html">Tap tempo</a>
+      <a class="preset-chip" href="/tools/pitch-ear-test.html">Pitch test</a>
+    </nav>
+
+    <div class="ad-slot" data-ad="tool-below"></div>
+
+    <article class="prose">
+      <h2>What this BPM test measures</h2>
+      <p>Most tempo tests check whether you can <em>keep</em> a beat. This one checks whether you can <em>name</em> one. BPM, beats per minute, is the number a band leader, a drummer or a producer uses to say how fast a song goes, and musicians with a good sense of tempo can hear a groove and say "that's about 96" before anyone checks.</p>
+      <p>Each round plays eight beats at a random tempo between 60 and 180 BPM, with a stronger click on the first of every four. You can hear it again as often as you like. Then you set your guess and lock it in. Each round scores up to 100: a guess within 2% of the real tempo gets full marks, and the score falls off in a straight line to zero at 25% out. Your final score is the average of the five rounds.</p>
+
+      <div class="callout">
+        <strong>Judging tempo and keeping tempo are different skills.</strong> Telling two tempos apart side by side is easy for most people when they differ by just a few percent. Naming a tempo from memory, with nothing to compare it to, is much harder, and it is the skill this test trains. Pair it with the <a href="/tools/steady-tempo-test.html">steady tempo test</a>, which checks the keeping side.
+      </div>
+
+      <h2>What your score means</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Score</th><th>Range</th><th>What it means</th></tr>
+          </thead>
+          <tbody id="bandTableBody">
+            <tr data-min="85" data-max="100"><td>Human metronome</td><td class="range">85-100</td><td>Your guesses land within a few BPM. You could count a band in without checking.</td></tr>
+            <tr data-min="65" data-max="84"><td>Good ear for tempo</td><td class="range">65-84</td><td>Usually within about 10%. Close enough to pick the right practice tempo by feel.</td></tr>
+            <tr data-min="40" data-max="64"><td>Getting there</td><td class="range">40-64</td><td>You hear fast and slow clearly, but the numbers drift. Landmarks (below) fix this quickest.</td></tr>
+            <tr data-min="0" data-max="39"><td>Warming up</td><td class="range">0-39</td><td>A normal first result. Very slow and very fast beats fool almost everyone at first.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How to get better at guessing BPM</h2>
+      <p><strong>Learn three landmarks.</strong> A clock's second hand is 60 BPM. Double it and you have 120, a brisk march. Halfway between, 90, is a relaxed groove. Most guesses get easier when you stop asking "what number is this?" and start asking "is it faster or slower than 90, and by how much?"</p>
+      <p><strong>Check by halving and doubling.</strong> A very fast beat is easy to hear as half as fast, and a slow one as twice as fast. If a beat feels like 70 but also sits comfortably as a fast 140, ask which one you'd tap your foot to. The test always means the tempo of the clicks you hear.</p>
+      <p><strong>Know the tempo words.</strong> Classical tempo markings map loosely onto BPM ranges: roughly 40 to 60 for Largo, 66 to 76 for Adagio, 76 to 108 for Andante, 108 to 120 for Moderato, 120 to 156 for Allegro and 168 and up for Presto. Sources differ by a few BPM, but the order is fixed, and it gives every number a feel.</p>
+      <p><strong>Practise with a metronome you can't see.</strong> Set a metronome to a random tempo with the screen covered, guess, then look. Five guesses a day is enough to notice a difference within a couple of weeks.</p>
+
+      <div class="ad-slot" data-ad="tool-mid"></div>
+
+      <h2>BPM ranges at a glance</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>BPM</th><th>How it feels</th><th>Landmark</th></tr></thead>
+          <tbody>
+            <tr><td class="range">60</td><td>Slow, one beat a second</td><td>A clock's second hand</td></tr>
+            <tr><td class="range">80 to 100</td><td>Relaxed, walking groove</td><td>Many ballads and slow grooves</td></tr>
+            <tr><td class="range">120</td><td>Brisk, two beats a second</td><td>A march</td></tr>
+            <tr><td class="range">140 to 180</td><td>Fast and driving</td><td>Feels like half its speed if you tap every other beat</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Questions about BPM tests</h3>
+      <div class="faq-list">
+        <details>
+          <summary>What is a BPM test?</summary>
+          <div class="faq-answer">
+            A BPM test checks how well you can judge a tempo by ear. You hear a beat at a random tempo, name its beats per minute without tapping or counting against a clock, and the test scores how close you were.
+          </div>
+        </details>
+        <details>
+          <summary>How close is a good guess?</summary>
+          <div class="faq-answer">
+            Within 5% is very good: that is 114 to 126 BPM for a 120 BPM beat. Within 10% is a solid, usable sense of tempo. Most people are further out at first, especially on very slow and very fast beats.
+          </div>
+        </details>
+        <details>
+          <summary>How can I get better at guessing tempo?</summary>
+          <div class="faq-answer">
+            Learn a few landmarks and compare against them. A clock's second hand ticks at 60 BPM, so 120 BPM is two beats per tick. From there, decide whether a beat feels faster or slower than a landmark and by roughly how much.
+          </div>
+        </details>
+        <details>
+          <summary>Can I find the BPM of a song with this?</summary>
+          <div class="faq-answer">
+            This test plays its own beats. To measure a real song, use the <a href="/tools/tap-tempo-bpm-finder.html">tap tempo BPM finder</a>: tap along to the song and it shows the tempo.
+          </div>
+        </details>
+        <details>
+          <summary>Is the BPM test free?</summary>
+          <div class="faq-answer">
+            Yes. It runs entirely in your browser, needs no download, account or payment, and nothing is uploaded.
+          </div>
+        </details>
+      </div>
+
+      <div class="cta-box">
+        <h3>Know the number? Now play at it.</h3>
+        <p>Metro Gnome's metronome has tap tempo and BPM presets, and its Speed Trainer steps the tempo up bar by bar. Free, no account, no subscription.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.wynandl.metrognome&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dtools-bpm-test" class="btn-play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 20.5v-17c0-.83 1-.83 1.5-.5l14 8.5c.5.3.5 1 0 1.3L4.5 21c-.5.33-1.5.33-1.5-.5z"/>
+          </svg>
+          Get it Free on Google Play
+        </a>
+      </div>
+
+      <div class="related">
+        <h3>Also useful</h3>
+        <div class="related-grid">
+          <div class="related-card"><p class="rc-label">Tempo</p><a href="/tools/tap-tempo-bpm-finder.html">Tap Tempo Metronome: Find Any Song's BPM</a></div>
+          <div class="related-card"><p class="rc-label">Timing</p><a href="/tools/rhythm-timing-test.html">Rhythm Test: How Good Is Your Timing?</a></div>
+          <div class="related-card"><p class="rc-label">Inner clock</p><a href="/tools/steady-tempo-test.html">Steady Tempo Test</a></div>
+          <div class="related-card"><p class="rc-label">Practice</p><a href="/blog/how-to-practice-increasing-bpm.html">How to Practice Increasing BPM</a></div>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/">Metro Gnome</a>
+        <a href="/tools/online-metronome.html">Metronome</a>
+        <a href="/blog/">Guides</a>
+        <a href="/tools/">Tools</a>
+        <a href="https://play.google.com/store/apps/details?id=com.wynandl.metrognome&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3Dtools-bpm-test">Play Store</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <p>&copy; 2026 Metro Gnome &middot; Crafted for musicians</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var ROUNDS = 5, BEATS = 8, MIN = 60, MAX = 180, GOOD = 0.02, LOOSE = 0.25;
+    var $ = function (id) { return document.getElementById(id); };
+    var mainBtn = $('mainBtn'), replayBtn = $('replayBtn'), guess = $('guess'), guessOut = $('guessOut'),
+        guessWrap = $('guessWrap'), readout = $('mainReadout'), unit = $('mainUnit'), status = $('statusLabel'),
+        rounds = $('rounds'), verdict = $('verdict'), bestLine = $('bestLine'), metroImg = $('metroImg');
+    var bandRows = Array.prototype.slice.call(document.querySelectorAll('#bandTableBody tr'));
+    var ctx = null, state = 'idle', round = 0, tempo = 0, scores = [], playing = false, used = [];
+
+    function pickTempo() {
+      /* spread rounds over the range: no two within 12 BPM of each other */
+      for (var tries = 0; tries < 50; tries++) {
+        var t = MIN + Math.floor(Math.random() * (MAX - MIN + 1));
+        if (used.every(function (u) { return Math.abs(u - t) >= 12; })) { used.push(t); return t; }
+      }
+      var t2 = MIN + Math.floor(Math.random() * (MAX - MIN + 1)); used.push(t2); return t2;
+    }
+    function score(g, t) {
+      var err = Math.abs(g - t) / t;
+      if (err <= GOOD) return 100;
+      if (err >= LOOSE) return 0;
+      return Math.round(100 * (LOOSE - err) / (LOOSE - GOOD));
+    }
+    function bump() {
+      metroImg.classList.remove('bump'); void metroImg.offsetWidth; metroImg.classList.add('bump');
+      setTimeout(function () { metroImg.classList.remove('bump'); }, 90);
+    }
+    function click(time, accent) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = accent ? 1800 : 1100;
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.exponentialRampToValueAtTime(accent ? 0.4 : 0.32, time + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, time + 0.045);
+      o.connect(g).connect(ctx.destination); o.start(time); o.stop(time + 0.05);
+      setTimeout(bump, Math.max(0, (time - ctx.currentTime) * 1000));
+    }
+    function playBeat() {
+      if (playing) return;
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      playing = true; replayBtn.disabled = true;
+      var iv = 60 / tempo, t0 = ctx.currentTime + 0.15;
+      for (var i = 0; i < BEATS; i++) click(t0 + i * iv, i % 4 === 0);
+      status.textContent = 'Listen...';
+      setTimeout(function () { playing = false; replayBtn.disabled = false; status.textContent = 'Round ' + round + ' of ' + ROUNDS + ': set your guess'; }, (0.15 + BEATS * iv) * 1000);
+    }
+    function setGuess(v) { v = Math.max(40, Math.min(220, Math.round(v))); guess.value = v; guessOut.textContent = v; }
+    function nextRound() {
+      round++; tempo = pickTempo(); setGuess(120);
+      guessWrap.hidden = false; replayBtn.hidden = false;
+      mainBtn.textContent = 'LOCK IN GUESS';
+      readout.textContent = round + '/' + ROUNDS; unit.textContent = 'round';
+      playBeat();
+    }
+    function start() {
+      state = 'running'; round = 0; scores = []; used = []; rounds.innerHTML = ''; verdict.hidden = true;
+      bandRows.forEach(function (r) { r.classList.remove('current-row'); });
+      if (window.MetroAds) window.MetroAds.busy(true);
+      bestLine.textContent = '';
+      nextRound();
+    }
+    function lockIn() {
+      if (playing) return;
+      var g = Number(guess.value), s = score(g, tempo); scores.push(s);
+      var li = document.createElement('li');
+      var off = g - tempo;
+      li.innerHTML = '<span>' + round + '. Beat <strong>' + tempo + '</strong>, you ' + g + ' (' + (off > 0 ? '+' : '') + off + ')</span><span><strong>' + s + '</strong> pts</span>';
+      rounds.appendChild(li);
+      if (round < ROUNDS) { nextRound(); return; }
+      finish();
+    }
+    function finish() {
+      state = 'done';
+      if (window.MetroAds) window.MetroAds.busy(false);
+      var total = Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length);
+      readout.textContent = total; unit.textContent = 'tempo score';
+      guessWrap.hidden = true; replayBtn.hidden = true;
+      mainBtn.textContent = 'TRY AGAIN';
+      var band = 'Warming up';
+      bandRows.forEach(function (r) {
+        var on = total >= Number(r.getAttribute('data-min')) && total <= Number(r.getAttribute('data-max'));
+        r.classList.toggle('current-row', on); if (on) band = r.cells[0].textContent;
+      });
+      status.textContent = band;
+      var best = null; try { best = Number(localStorage.getItem('metrognome.bpmTest.best')) || null; } catch (e) {}
+      if (best === null || total > best) { try { localStorage.setItem('metrognome.bpmTest.best', String(total)); } catch (e) {} bestLine.textContent = best === null ? '' : 'New best!'; }
+      else bestLine.textContent = 'Your best: ' + best;
+      verdict.textContent = 'Average ' + total + ' out of 100 over five beats. Try the landmarks below, then run it again: the beats are different every time.';
+      verdict.hidden = false;
+    }
+    mainBtn.addEventListener('click', function () { if (state === 'running') lockIn(); else start(); });
+    replayBtn.addEventListener('click', playBeat);
+    guess.addEventListener('input', function () { setGuess(guess.value); });
+    $('minus').addEventListener('click', function () { setGuess(Number(guess.value) - 1); });
+    $('plus').addEventListener('click', function () { setGuess(Number(guess.value) + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (state !== 'running' || e.target.tagName === 'INPUT' && e.key !== 'Enter') return;
+      if (e.key === 'Enter') { e.preventDefault(); lockIn(); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); setGuess(Number(guess.value) + 1); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); setGuess(Number(guess.value) - 1); }
+    });
+    try { var b = Number(localStorage.getItem('metrognome.bpmTest.best')); if (b > 0) bestLine.textContent = 'Your best: ' + b; } catch (e) {}
+  })();
+  </script>
+
+  <script src="/ads.js" defer></script>
+</body>
+</html>
