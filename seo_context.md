@@ -249,3 +249,11 @@ Changes:
 - New post blog/rhythm-games-for-groups.html (festive intro, timeless topic: rhythm games for families, classrooms, bands). Eight games, each tied to a skill and a browser tool; visible FAQ = FAQPage. Targets "rhythm games", "clapping games", "rhythm games for groups/classroom", "metronome for teachers" adjacent. Blog index (22 guides), homepage latest guides, related cards on the music teachers and say-the-word posts, sitemap.
 - landing/llms.txt (generated from the sitemap titles and descriptions).
 Next: request indexing for the two new URLs and online-metronome.html; run indexnow.py from a normal machine; consider an /embed/ version of the BPM test if it gets traction.
+
+## 2026-12-16: AdSense E-E-A-T pass (Google community guide on "low value content")
+The guide's core point is a verifiable named expert with first-hand experience; it also warns that tools-led sites often fail the automated review.
+- About, author box (all posts), bylines, Person schema (home, about, posts), llms.txt: Dr Wynand Lambrechts with PhD (Pretoria), principal engineer role, UJ, IEEE Senior Member, three book links, ORCID/LinkedIn/researchtobook `sameAs`. Facts copied from researchtobook.com/about.
+- App mentions trimmed in the body of the rhythm test (Groove Check section removed), chord finder, tuning drone (locked "app" chips removed, also in the embed) and the chord guide; end CTA boxes kept.
+- Contact speaks in first person; About drops "us".
+- Homepage H1 now "Practice tools and guides for musicians", a "Start reading" line with three guides and an author line in the hero, and the Guides band moved above the Tools band. Title and meta description unchanged.
+- Still open: first-hand material (real measurements, how the tests were validated, whether Wynand plays) needs Wynand's input. Resubmit to AdSense mid-January 2027.

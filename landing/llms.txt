@@ -3,7 +3,7 @@
 > Free browser tools and guides for musicians: an online metronome, rhythm and timing tests, a BPM test, a tuning drone, a chord finder and odd meter practice, plus checked guides on timing, tuning and harmony. Also a free Android app (metronome, chromatic tuner, rhythm game, speed trainer, practice timer).
 
 - Every browser tool runs locally: no sign-up, nothing uploaded. Tap and click timing uses the Web Audio clock; scores are built from the gaps between your own taps where possible, so device audio delay does not skew them.
-- Author: Wynand Lambrechts, electronic engineer; music theory checked with professional musicians.
+- Author: Dr Wynand Lambrechts, PhD in electronic engineering (University of Pretoria), principal electronic engineer in semiconductors, lead author of six technical books (https://www.researchtobook.com/about, ORCID https://orcid.org/0000-0003-1774-8480); music theory checked with professional musicians.
 - The Android app is free with no subscription: https://play.google.com/store/apps/details?id=com.wynandl.metrognome
 - Tools and the metronome can be embedded on other sites free: https://metrognome.co.za/embed/
 
