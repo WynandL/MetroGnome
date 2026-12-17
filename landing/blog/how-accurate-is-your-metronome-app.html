@@ -102,11 +102,11 @@
 
       <h2>Letting the Audio Clock Drive</h2>
 
-      <p>The alternative is to let the audio hardware keep time. On Android this means using the AudioTrack API in STREAM mode with a blocking write loop; it is how the Metro Gnome metronome, built by the author of this article, works, and the same principle applies on any platform.</p>
+      <p>The alternative is to let the audio hardware keep time. On Android this means using the AudioTrack API in STREAM mode with a blocking write loop; it is how I built the Metro Gnome metronome, and the same principle applies on any platform.</p>
 
       <p>The loop works like this: build an audio buffer containing exactly one beat's worth of samples (the click transient followed by silence), hand that buffer to AudioTrack.write(), and wait. The write() call is blocking in STREAM mode. It does not return until the hardware audio ring buffer has accepted the entire buffer. That acceptance is gated by the audio hardware clock, not the OS scheduler. The hardware plays audio at exactly 44,100 samples per second, driven by a crystal oscillator. Nothing on the OS side can change that rate.</p>
 
-      <p>At 44,100Hz and 120BPM, one beat is exactly 22,050 samples. Those 22,050 samples take exactly 500.000ms to play. Not approximately. Not on average. Exactly, because the crystal running the audio DAC is the reference, and it does not yield to the OS scheduler. When write() returns and the loop begins building the next beat's buffer, it does so with that guarantee already satisfied by the hardware.</p>
+      <p>At 44,100Hz and 120BPM, one beat is exactly 22,050 samples. Those 22,050 samples take exactly 500.000ms to play. Not approximately. Not on average. Exactly, because the crystal running the audio DAC is the reference, and it does not yield to the OS scheduler. (A phone's audio crystal is typically within about 30 parts per million of its rated frequency, which at 120 BPM is a tempo error of less than 0.004 BPM, far below anything a musician can hear.) When write() returns and the loop begins building the next beat's buffer, it does so with that guarantee already satisfied by the hardware.</p>
 
       <p>One detail matters at tempos that do not divide evenly. At 137 BPM a beat is 19,313.87 samples, and simply dropping the fraction on every beat would make the metronome run about 160 ms fast per hour. A careful engine carries the leftover fraction into the next beat, so the rounding never adds up.</p>
 

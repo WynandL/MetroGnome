@@ -22,7 +22,7 @@
     "headline": "Why Your Metronome App Might Be Lying to You",
     "description": "Not all metronome apps keep time the same way. Some drift over long sessions without you noticing.",
     "datePublished": "2026-05-21",
-    "dateModified": "2026-05-21",
+    "dateModified": "2026-12-17",
     "author": { "@type": "Person", "name": "Wynand Lambrechts", "honorificPrefix": "Dr", "jobTitle": "Principal electronic engineer", "url": "https://metrognome.co.za/about.html#author", "sameAs": ["https://orcid.org/0000-0003-1774-8480", "https://www.linkedin.com/in/wynand-lambrechts-77b20a25/", "https://www.researchtobook.com/about"] },
     "publisher": {
       "@type": "Organization",
@@ -92,7 +92,7 @@
 
       <p>Broadly speaking, there are two approaches a metronome app can take when it needs to fire a click at the right moment.</p>
 
-      <p>The first approach is to ask the operating system to send a notification at a specific time in the future. This is simple to implement and works well for most use cases. Calendar reminders, for example, don't need to be accurate to the millisecond. But for a metronome, even a few milliseconds of inconsistency per beat accumulates across a long session. What starts as a perfectly steady 100 BPM can end up arriving slightly early on some beats and slightly late on others. The overall tempo sounds right, but the micro-timing is uneven.</p>
+      <p>The first approach is to ask the operating system to send a notification at a specific time in the future. This is simple to implement and works well for most use cases. Calendar reminders, for example, don't need to be accurate to the millisecond. But for a metronome, a few milliseconds of inconsistency on every beat is audible, and if each beat is timed from the previous one rather than from a fixed timeline, those errors also add up into drift over a long session. What starts as a perfectly steady 100 BPM can end up arriving slightly early on some beats and slightly late on others. The overall tempo sounds right, but the micro-timing is uneven.</p>
 
       <p>The second approach is to tie the timing directly to the audio hardware itself. Rather than asking the operating system to "remind" the app when to fire a sound, the audio output runs as a continuous stream, and each beat is placed precisely into that stream at the sample level. The audio hardware advances at a fixed rate regardless of what else the phone is doing, so the click arrives when the audio data says it should, not when the operating system gets around to processing a scheduled event.</p>
 
@@ -144,7 +144,7 @@
       </ul>
 
       <div class="callout">
-        <strong>In Metro Gnome:</strong> The metronome uses raw AudioTrack on the Android audio stack. The click is placed directly into the audio output stream rather than scheduled through the operating system's timer. This is the same approach used in professional audio software. The result is sample-accurate beats that don't drift, even at fast tempos over long sessions.
+        <strong>In Metro Gnome:</strong> The metronome uses raw AudioTrack on the Android audio stack. The click is placed directly into the audio output stream rather than scheduled through the operating system's timer. This is the same approach used in professional audio software. The result is sample-accurate beats that don't drift, even at fast tempos over long sessions. I checked that by running it for over an hour at a time beside other clocks, as described in <a href="/blog/how-accurate-is-your-metronome-app.html">how accurate is your metronome app</a>.
       </div>
 
       <h2>The Bottom Line</h2>
@@ -157,7 +157,7 @@
 
       <div class="cta-box">
         <h3>Metro Gnome: Sample-Accurate Timing</h3>
-        <p>Raw AudioTrack timing, multiple click sounds, BPM presets, and a rhythm game. No subscription, no gimmicks.</p>
+        <p>Raw AudioTrack timing, multiple click sounds, BPM presets, and a rhythm game. Free on Android.</p>
         <a href="https://play.google.com/store/apps/details?id=com.wynandl.metrognome&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dblog-why-your-metronome-app-might-be-lying-to-you" class="btn-play">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M3 20.5v-17c0-.83 1-.83 1.5-.5l14 8.5c.5.3.5 1 0 1.3L4.5 21c-.5.33-1.5.33-1.5-.5z"/>
@@ -188,7 +188,7 @@
       </div>
 
     </article>
-    <p class="page-updated">Last updated <time datetime="2026-05-21">21 May 2026</time></p>
+    <p class="page-updated">Last updated <time datetime="2026-12-17">17 December 2026</time></p>
   </div>
 
   <footer>

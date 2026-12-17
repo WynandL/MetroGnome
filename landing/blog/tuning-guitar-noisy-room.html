@@ -84,7 +84,7 @@
 
       <p>A standard chromatic tuner app works by listening through your phone's microphone and running pitch detection on everything it hears. The algorithm looks for the strongest periodic signal in the audio (the dominant frequency) and reports that as the pitch.</p>
 
-      <p>The problem is that <strong>background noise is also periodic</strong>. A room full of musicians produces a rich mix of tones, overtones, and resonances. When your tuner app tries to identify the dominant pitch, it often can't distinguish between the string you just plucked and the note ringing out from across the room. It doesn't know you're trying to tune your guitar. It just finds whatever is loudest.</p>
+      <p>The problem is that <strong>a lot of background sound is also periodic</strong>. A room full of musicians produces a rich mix of tones, overtones, and resonances. When your tuner app tries to identify the dominant pitch, it often can't distinguish between the string you just plucked and the note ringing out from across the room. It doesn't know you're trying to tune your guitar. It just finds whatever is loudest.</p>
 
       <p>This isn't a bug in any specific app. It's a fundamental limitation of any pitch detector that listens without first understanding what silence sounds like in your particular environment.</p>
 
@@ -97,7 +97,7 @@
       <p>When you play a note, the tuner can now ask: <em>"Is this pitch genuinely new, or is it part of the background I've already learned?"</em> Only sustained, stable, clearly-musical tones get through. Everything else is filtered out.</p>
 
       <div class="callout">
-        <strong>How it works in practice:</strong> Open the tuner and wait a moment; you'll see it profiling the room. Then play your string and hold it. The display will move through states: <em>QUIET → ACQUIRING → LOCKED</em>. Once it says LOCKED, the reading is reliable. If it says NOISE or UNSTABLE, something in the environment is interfering, so wait a beat and try again.
+        <strong>How it works in practice:</strong> Open the tuner and wait a moment; you'll see "Learning the room". Then play your string and hold it. The status moves from <em>Listening</em> to <em>Found a tone</em> to <em>Locked on</em> with the note name. Once it says Locked, the reading is reliable. If it says "Background sound" or "Pitch won't settle", something in the room is interfering, so wait a beat and try again.
       </div>
 
       <div class="ad-slot" data-ad="blog-mid"></div>
@@ -115,15 +115,15 @@
       <p>Understanding what the tuner is telling you makes a big difference. Here's what each state means:</p>
 
       <ul>
-        <li><strong>PROFILING:</strong> The tuner is learning your room's baseline. Hold still and stay quiet for a moment. This only happens once when you first open the screen.</li>
-        <li><strong>QUIET:</strong> Nothing significant is above the background level. Play your string.</li>
-        <li><strong>NOISE:</strong> Sound is present, but no clear musical tone has been found. This is usually broadband noise: movement, rustling, a loud conversation. Wait for it to settle.</li>
-        <li><strong>UNSTABLE:</strong> A pitch is present but it keeps moving. This is almost always a voice. Humans talking produce a variable pitch that the tuner correctly rejects as non-instrumental.</li>
-        <li><strong>ACQUIRING:</strong> A steady tone has appeared and is being confirmed. Keep sustaining the note.</li>
-        <li><strong>LOCKED:</strong> A consistent, sustained tone is confirmed. The reading on screen is the one to trust.</li>
+        <li><strong>Learning the room:</strong> The tuner is measuring your room's baseline. Stay quiet for a moment. This happens each time the tuner starts listening and takes just under a second.</li>
+        <li><strong>Listening:</strong> Nothing significant is above the background level. Play your string. The hint underneath also tells you whether the room is quiet, has some background sound or is noisy.</li>
+        <li><strong>Background sound:</strong> Sound is present, but no clear musical tone has been found. This is usually broadband noise: movement, rustling, a loud conversation. Wait for it to settle.</li>
+        <li><strong>Pitch won't settle:</strong> A pitch is present but it keeps moving. This is almost always a voice. Humans talking produce a variable pitch that the tuner correctly rejects as non-instrumental.</li>
+        <li><strong>Found a tone:</strong> A steady tone has appeared and is being confirmed. Keep sustaining the note.</li>
+        <li><strong>Locked on (note):</strong> A consistent, sustained tone is confirmed. The reading on screen is the one to trust.</li>
       </ul>
 
-      <p>The key is patience with the ACQUIRING state. Don't re-pluck the string the moment the display hesitates, as that resets the confirmation process. Play the note, let it ring, and wait for LOCKED.</p>
+      <p>The key is patience while it says "Found a tone". The note has to hold steady for about a third of a second before it locks, so don't re-pluck the string the moment the display hesitates: a fresh attack starts the confirmation again. Play the note, let it ring, and wait for Locked.</p>
 
       <h2>Practical Tips for Noisy Environments</h2>
 
@@ -141,7 +141,7 @@
 
       <h2>A Note on Voice Rejection</h2>
 
-      <p>One subtlety worth knowing: the tuner specifically detects and rejects speech. Voices produce a pitch that rises and falls continuously; they never hold a single steady frequency for long enough to be a musical note. The ambient detector recognises this pattern and labels it UNSTABLE rather than LOCKED. This means if someone walks up and talks to you while you're tuning, the tuner won't suddenly report their voice as a pitch. It waits for them to stop, then looks for your instrument.</p>
+      <p>One subtlety worth knowing: the tuner specifically detects and rejects speech. Voices produce a pitch that rises and falls continuously; they never hold a single steady frequency for long enough to be a musical note. The tuner recognises this pattern and shows "Pitch won't settle" rather than locking. This means if someone walks up and talks to you while you're tuning, the tuner won't suddenly report their voice as a pitch. It holds your note through a few words, and if the lock does drop, it picks your note straight back up once they stop.</p>
 
       <p>This matters in practice because it means you don't need complete silence. A normal amount of human background noise (conversation, laughter, ambient chatter) is filtered out automatically. What the tuner needs is <em>your note</em> to be clearly the most consistent, sustained sound in the room while you're playing it.</p>
 
@@ -152,7 +152,7 @@
       <p>Standard clip-on tuners still win for stage situations with very high stage volume. But for band rehearsal, ensemble warm-ups, and lesson prep, a smart phone tuner that understands its environment is perfectly up to the job.</p>
 
       <div class="cta-box">
-        <h3>Metro Gnome - Tuner &amp; Metronome</h3>
+        <h3>Metro Gnome: Tuner &amp; Metronome</h3>
         <p>The smart chromatic tuner is built into Metro Gnome, free on Android. Metronome, rhythm game, and practice timer included.</p>
         <a href="https://play.google.com/store/apps/details?id=com.wynandl.metrognome&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dblog-tuning-guitar-noisy-room" class="btn-play">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

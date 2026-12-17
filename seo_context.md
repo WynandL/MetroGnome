@@ -267,3 +267,11 @@ Placed once each, where it fits (no repetition across pages):
 - metronome-app-music-teachers: callout on the two teachers.
 - about: teachers in "music is checked by musicians", three testing bullets linking to the posts, "Engineering for people who are not engineers".
 Teachers are not named (not supplied). No measured numbers invented.
+
+## 2026-12-17: sentence-by-sentence check of all 22 guides
+Every app claim checked against app 7.3 (versionCode 103, branch v7.0); browser tool claims checked against landing/tools.
+- Wrong or unverifiable, now fixed: invented review quote (best free tuner) and invented piano-teacher testimonial (teachers post, now a plain tip); YIN error direction reversed (tuner accuracy post); accumulation-of-error sentence (lying post); "Gnotes unlock the catalog" (items unlock by activity counters, Gnotes are not spent) and "a handful of premium pieces" (only Glissie is buyable, and she is also earned at 6 h) on Meet Metro; ad-free reward needs the full daily Gnotes goal; tuner states now use the app's on-screen labels (Learning the room, Listening, Background sound, Pitch won't settle, Found a tone, Locked on X) instead of internal enum names; Groove Check gives a steadiness verdict, not rushed/dragged; Speed Trainer grades the whole ramp, there is no "mic chart"; colouring page shows a forest workbench, not a workshop.
+- Competitor claims that could not be verified were removed (Takt free/swing, Metronome Beats MIDI); Soundbrenner wearable kept.
+- Overclaims softened: "fraction of a cent", "most metronome apps", "measurable retention advantage", motor-learning absolutes, "fix in a fortnight", "every hobby chord namer", ukulele voicing, 3/4 count in the FAQ.
+- "Our rhythm test" and "made by the author of this article" now first person or neutral. Remaining " - " dashes in titles replaced.
+- dateModified, page-updated and sitemap lastmod set to 2026-12-17 on all edited posts.
