@@ -95,7 +95,7 @@
 
       <p>The engineering background is what the tools rest on. A metronome is a timing problem and a tuner is a pitch detection problem, and both are measurable: a click either lands on the sample it should or it does not, and a tuner either reads a known note correctly or it does not. Designing for that, from audio clocks and latency to filtering and pitch detection, is ordinary electronics and signal-processing work, and it is what makes the tools accurate rather than approximately right.</p>
 
-      <p>The music is checked by musicians. Wynand consults with professional musicians on the music theory behind the tools and the guides: how chords are named and spelled, and how odd meters are counted and felt. Where a question is genuinely contested among musicians, such as how to group 7/8, the guides say so rather than pick a side and present it as fact.</p>
+      <p>The music is checked by musicians. Two music teachers, each with a Master of Music from the University of Pretoria and more than a decade of teaching, have been part of the work from the start: they check the music theory behind the tools and the guides (how chords are named and spelled, how odd meters are counted and felt), and they used the app with their own students during development, feeding back what worked, what was missing and what got in the way. Where a question is genuinely contested among musicians, such as how to group 7/8, the guides say so rather than pick a side and present it as fact.</p>
 
       <p>The app is in active development, with new versions published on Google Play regularly, and the website grows alongside it: the tools that also exist in the app (the metronome, odd meters, chord finder, drone and tap tempo) follow the same rules as the app, so the two give the same answers.</p>
 
@@ -126,8 +126,15 @@
         <li><strong>Scored tests are validated before release.</strong> The steady tempo and pitch tests were run against simulated players of known ability before release, and a scoring change is checked the same way before it goes live.</li>
         <li><strong>Timing is measured, not assumed.</strong> Taps are timed from the moment your finger lands, not when it lifts, and the app's metronome is checked against its own audio clock so it does not drift over a long session.</li>
         <li><strong>Music theory is checked against references.</strong> Chord names, note spellings and time signature explanations are verified before they are published, and the chord finder's naming rules are covered by more than two hundred test cases.</li>
-        <li><strong>Pages are kept current.</strong> When a tool or the app changes, the matching articles and guides are updated.</li>
+        <li><strong>Long runs against independent clocks.</strong> The metronome was run for over an hour at a time beside other phones, a computer, a stopwatch and a conventional metronome, all logged against epoch time, with the drift between the references measured first so none of them was assumed perfect. <a href="/blog/how-accurate-is-your-metronome-app.html">More on that test</a>.</li>
+        <li><strong>Pitch against known references.</strong> The tuner was checked with a tuning fork, with sine waves from a lab waveform generator across the instrument range, on several phones, and with automated tests that play notes whose answers are known in advance. <a href="/blog/how-accurate-is-your-tuner-app.html">How the tuner was checked</a>.</li>
+        <li><strong>The room comes first.</strong> Before teaching the app to hear notes, Wynand taught it what is not music, from hours of background recordings, including outside by day and by night. <a href="/blog/tuning-guitar-noisy-room.html">Why that matters</a>.</li>
+        <li><strong>Pages are kept current.</strong>        <li><strong>Pages are kept current.</strong> When a tool or the app changes, the matching articles and guides are updated.</li>
       </ul>
+
+      <h2>Engineering for people who are not engineers</h2>
+
+      <p>Phones are now powerful enough to do serious signal processing without any external equipment, and Metro Gnome is an attempt to combine that with music theory checked by people who have taught it all their lives. The hardest part was not the maths. Calibration, for example, is second nature to an engineer and unfamiliar to most musicians, so everything precise in the app had to stay optional and plainly explained, and the app had to work properly for someone who never touches it. That balance came from a lot of time with the teachers above.</p>
 
       <h2>Contact</h2>
 
@@ -136,7 +143,7 @@
       <p>Teachers and site owners are welcome to <a href="/embed/">embed the tools</a> on their own pages for free.</p>
 
     </article>
-    <p class="page-updated">Last updated <time datetime="2026-12-16">16 December 2026</time></p>
+    <p class="page-updated">Last updated <time datetime="2026-12-17">17 December 2026</time></p>
   </div>
 
   <footer>

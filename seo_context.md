@@ -257,3 +257,13 @@ The guide's core point is a verifiable named expert with first-hand experience; 
 - Contact speaks in first person; About drops "us".
 - Homepage H1 now "Practice tools and guides for musicians", a "Start reading" line with three guides and an author line in the hero, and the Guides band moved above the Tools band. Title and meta description unchanged.
 - Still open: first-hand material (real measurements, how the tests were validated, whether Wynand plays) needs Wynand's input. Resubmit to AdSense mid-January 2027.
+
+## 2026-12-17: first-hand experience pass (Wynand's own testing story)
+Placed once each, where it fits (no repetition across pages):
+- how-accurate-is-your-metronome-app: "How I Tested It": hour-plus runs beside phones, a computer, stopwatch and metronome, epoch timestamps, inter-reference drift calibrated out; BeatFrameClockTest (20 to 300 BPM, 44.1/48 kHz, simulated hour, within 1 sample, about 23 µs).
+- how-accurate-is-your-tuner-app: tuning fork, lab waveform generator, several phones, recorded chords, automated tests (PitchDetectorTest etc.), two MMus (University of Pretoria) teachers with 10+ years teaching who used it with students, optional calibration balance.
+- tuning-guitar-noisy-room: ambient-first engineering angle, hours of background recordings incl. outside day and night. Also fixed "a few seconds" profiling to "just under a second" (code: 900 ms).
+- how-to-improve-your-timing: Groove Check origin (ambient system, then measure against expectation), loopback latency self-test.
+- metronome-app-music-teachers: callout on the two teachers.
+- about: teachers in "music is checked by musicians", three testing bullets linking to the posts, "Engineering for people who are not engineers".
+Teachers are not named (not supplied). No measured numbers invented.

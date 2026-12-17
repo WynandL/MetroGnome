@@ -25,7 +25,7 @@
     "headline": "How Accurate Is Your Metronome App?",
     "description": "Is Google's metronome accurate enough for practice? It depends on who controls the timing. Here is why audio-clock-anchored engines click differently from timer-based ones.",
     "datePublished": "2026-06-17",
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-12-17",
     "author": { "@type": "Person", "name": "Wynand Lambrechts", "honorificPrefix": "Dr", "jobTitle": "Principal electronic engineer", "url": "https://metrognome.co.za/about.html#author", "sameAs": ["https://orcid.org/0000-0003-1774-8480", "https://www.linkedin.com/in/wynand-lambrechts-77b20a25/", "https://www.researchtobook.com/about"] },
     "publisher": {
       "@type": "Organization",
@@ -130,6 +130,14 @@
 
       <p>This matters at fast tempos and during heavy UI activity. Scrolling through settings, opening dialogs, triggering animations: none of these sit on the audio thread's critical path, so they cannot delay a beat the way they can delay a timer callback.</p>
 
+      <h2>How I Tested It: An Hour Against Several Clocks</h2>
+
+      <p>I designed Metro Gnome's metronome to stay within a single audio sample of the ideal beat grid, which at 44,100Hz is about 23 microseconds. A claim like that is only worth something if it is measured, and as an engineer I did not want to take any one clock's word for it, the phone's included.</p>
+
+      <p>So I started the metronome alongside other timekeepers: other phones, a computer, a stopwatch and a conventional metronome. I let them all run for over an hour, checked each one against Unix epoch time so every reading sat on the same timeline, and repeated the run several times. The important step was not assuming any reference was perfect. I measured the drift between all of them first and calibrated it out, so a reference that ran slightly fast could not make the app look slow, or hide an app that was.</p>
+
+      <p>An hour matters because slow errors are invisible in a one-minute check. The rounding drift described above, about 160ms per hour at 137 BPM, never shows up in a short test but is obvious over a long one. That check now lives in the app's code as an automated test: every tempo from 20 to 300 BPM, at both 44.1kHz and 48kHz, is run for a simulated hour and fails if the total drifts by more than one sample.</p>
+
       <h2>Is Google's Metronome Accurate Enough?</h2>
 
       <p>Google's built-in metronome, accessible by searching "metronome" in Google Search or Chrome, is a well-made tool for its purpose. Like any browser metronome, how steady it is depends on how it is built: a page that books each click ahead on the Web Audio clock keeps time the way an audio-clock app does, while one that plays a sound every time a JavaScript timer fires inherits the timer's jitter. From the outside you cannot tell which, so test it. For keeping a rehearsal from speeding up or counting bars, a well-made browser metronome works perfectly well; the <a href="/tools/online-metronome.html">online metronome on this site</a> schedules on the audio clock.</p>
@@ -171,7 +179,7 @@
       </div>
 
     </article>
-    <p class="page-updated">Last updated <time datetime="2026-11-22">22 November 2026</time></p>
+    <p class="page-updated">Last updated <time datetime="2026-12-17">17 December 2026</time></p>
   </div>
 
   <footer>

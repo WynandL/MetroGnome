@@ -25,7 +25,7 @@
     "headline": "How Accurate Is Your Phone Tuner?",
     "description": "Phone hardware is not what separates a good tuner from a bad one. The algorithm is. Here is what Metro Gnome's tuner does differently, in plain engineering terms.",
     "datePublished": "2026-06-17",
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-12-17",
     "author": { "@type": "Person", "name": "Wynand Lambrechts", "honorificPrefix": "Dr", "jobTitle": "Principal electronic engineer", "url": "https://metrognome.co.za/about.html#author", "sameAs": ["https://orcid.org/0000-0003-1774-8480", "https://www.linkedin.com/in/wynand-lambrechts-77b20a25/", "https://www.researchtobook.com/about"] },
     "publisher": {
       "@type": "Organization",
@@ -132,6 +132,16 @@
 
       <p>Standard concert pitch is A4 = 440Hz, and a good tuner lets you move the reference, typically from 415Hz to 466Hz. Early music ensembles commonly use 415Hz, roughly a semitone below modern concert pitch, because that matches historical instruments. Some orchestras tune to 442Hz or 443Hz. The in-tune window is set to plus or minus 3 cents. A value of 1.5 cents proved too tight in practice: a real note with slight vibrato and natural decay could not hold the green indicator, even when the player was genuinely in tune. Three cents is musically meaningful (a well-trained ear can hear 5-cent deviations) while still registering achievable precision.</p>
 
+      <h2>How I Checked It: Tuning Forks, a Signal Generator and Musicians Who Tune Every Day</h2>
+
+      <p>Every number on this page was checked against something that is known to be right, not against another app. For absolute pitch I used a tuning fork, the one reference that does not depend on any electronics. In the engineering lab I fed the phone pure sine waves from a waveform generator and confirmed that it read back the same frequency the generator was producing, across the range an instrument covers rather than at one convenient note. I repeated this on several phones, because microphones and audio chips differ, and checked full chords played from recordings against what the notes were known to be.</p>
+
+      <p>Alongside the bench work there is a suite of automated tests in the app's code that play the detector notes whose answers are known in advance: different pitches, different lengths, different gaps between notes, a note with a strong second harmonic that tempts a detector into the octave error, and a note buried under a steady hum. Where the phone's reading and the known answer disagreed, I calibrated the input to correct it, and checked that the correction held from the low end of the range to the high end rather than only where it was measured.</p>
+
+      <p>The other half of the testing was people. Two music teachers, each with a Master of Music from the University of Pretoria and more than a decade of teaching, used the tuner with their students throughout development. A professional musician uses a tuner every single day, so they could tell me exactly what other tuners lacked, what they could not do, and what annoyed them, and much of how this tuner behaves came from that feedback.</p>
+
+      <p>They also taught me something an engineer is likely to miss. A calibration step is second nature to me, and almost no musician has ever calibrated a tuner or knows why they would. So calibration in the app is optional and explained in plain words (play a note you trust, or a tuning fork, and the tuner matches it), and the tuner works properly without it. Finding that balance between engineering precision and someone who just wants to tune before a lesson took more back-and-forth with them than any of the maths.</p>
+
       <h2>What "Accurate Enough" Actually Means</h2>
 
       <p>For noodling at home, almost any tuner is fine. The differences between algorithms become significant when you are working on precision intonation: matching equal temperament on a fretless or fretted instrument with worn frets, tuning a piano or a hammered dulcimer, matching pitch with other players in a chamber group. Those are also the conditions where rooms are often noisy, notes are decaying, and the harmonic content of the instrument is most complex.</p>
@@ -191,7 +201,7 @@
       </div>
 
     </article>
-    <p class="page-updated">Last updated <time datetime="2026-11-22">22 November 2026</time></p>
+    <p class="page-updated">Last updated <time datetime="2026-12-17">17 December 2026</time></p>
   </div>
 
   <footer>
