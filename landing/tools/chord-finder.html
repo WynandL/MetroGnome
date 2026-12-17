@@ -39,60 +39,52 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is a chord finder?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A chord finder, sometimes called a reverse chord finder or chord identifier, works backwards from the notes to the name. You tell it which notes you are playing, on a guitar fretboard or a piano keyboard, and it tells you what chord that is: C major, Am7, G7 with no fifth, Dm7 flat five over A flat. A chord chart works the other way, from a name to a shape. This tool is the first kind."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does it decide between two names for the same notes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The lowest note decides. C, E, G and A are C6 when C is the lowest note and Am7 when A is, which is exactly how a musician would name them, so the finder needs real notes with octaves rather than just letter names. The reading it did not choose is still shown as an alternative, written as a slash chord if its root is not the bass. Simpler names also win over more complex ones when both explain the notes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does it write E sharp instead of F?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Because that is the correct name of that note in that chord. A chord tone's letter is the root's letter advanced by its degree: a third is two letters up, a seventh is six. The third of C sharp is therefore some kind of E, and the pitch it lands on is the one usually called F, so in a C sharp chord it is written E sharp. Reading it as F would spell the chord as a root, a fourth and a fifth, a sus4 chord's spelling attached to a sound that plainly has a third, which is not how anyone writes or reads harmony. The finder spells every note this way, from the degrees, rather than from a fixed table."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can it hear a chord through the microphone?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "This page cannot; you tap the notes in. The Chord Finder in the Metro Gnome app can: play the chord one note at a time, as an arpeggio, and the app's tuner engine captures each note as it settles and names the chord from what it heard. It listens for single notes deliberately, because a strummed chord has no single pitch for a tuner to find, and the arpeggio path is the one that gives an honest, exact answer."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What chords does it know?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Power chords, major, minor, diminished and augmented triads, sus2 and sus4, sixths, added ninths and six-nine, every common seventh (major seventh, dominant seventh, minor seventh, minor-major seventh, diminished seventh, half-diminished, seventh suspended, augmented and flat-five sevenths), ninths including the flat nine, sharp nine and sharp eleven colours, and elevenths and thirteenths: thirty-eight chord types. A dominant or minor seventh played without its fifth, the everyday guitar voicing, is still named, marked no 5. Two notes are named as an interval, and a set the dictionary cannot explain in full is shown by its intervals from the bass rather than given a wrong name."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is this chord finder free?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. It is free and runs entirely in your browser."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a chord finder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A chord finder, sometimes called a reverse chord finder or chord identifier, works backwards from the notes to the name. You tell it which notes you are playing, on a guitar fretboard or a piano keyboard, and it tells you what chord that is: C major, Am7, G7 with no fifth, Dm7 flat five over A flat. A chord chart works the other way, from a name to a shape. This tool is the first kind."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it decide between two names for the same notes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The lowest note decides. C, E, G and A are C6 when C is the lowest note and Am7 when A is, which is exactly how a musician would name them, so the finder needs real notes with octaves rather than just letter names. The reading it did not choose is still shown as an alternative, written as a slash chord if its root is not the bass. Simpler names also win over more complex ones when both explain the notes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it write E sharp instead of F?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because that is the correct name of that note in that chord. A chord tone's letter is the root's letter advanced by its degree: a third is two letters up, a seventh is six. The third of C sharp is therefore some kind of E, and the pitch it lands on is the one usually called F, so in a C sharp chord it is written E sharp. Reading it as F would spell the chord as a root, a fourth and a fifth, a sus4 chord's spelling attached to a sound that plainly has a third, which is not how anyone writes or reads harmony. The finder spells every note this way, from the degrees, rather than from a fixed table."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it hear a chord through the microphone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page cannot; you tap the notes in. The Chord Finder in the Metro Gnome app can: play the chord one note at a time, as an arpeggio, and the app's tuner engine captures each note as it settles and names the chord from what it heard. It listens for single notes deliberately, because a strummed chord has no single pitch for a tuner to find, and the arpeggio path is the one that gives an honest, exact answer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What chords does it know?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Power chords, major, minor, diminished and augmented triads, sus2 and sus4, sixths, added ninths and six-nine, every common seventh (major seventh, dominant seventh, minor seventh, minor-major seventh, diminished seventh, half-diminished, seventh suspended, augmented and flat-five sevenths), ninths including the flat nine, sharp nine and sharp eleven colours, and elevenths and thirteenths: thirty-eight chord types. A dominant or minor seventh played without its fifth, the everyday guitar voicing, is still named, marked no 5. Two notes are named as an interval, and a set the dictionary cannot explain in full is shown by its intervals from the bass rather than given a wrong name."
+      }
+    }
+  ]
+}
   </script>
 
   <script id="ads-gate">document.documentElement.className+=/Android/i.test(navigator.userAgent)?' is-android':' ads-on'</script>
@@ -126,7 +118,7 @@
 
     <header class="article-header">
       <div class="post-meta">
-        <span class="post-category">Free tool</span>
+        <span class="post-category">Tool</span>
         <span>Works in your browser</span>
       </div>
       <h1>Free Online Chord Finder: Tap the Notes, Get the Chord Name</h1>
@@ -273,12 +265,6 @@
             Power chords, major, minor, diminished and augmented triads, sus2 and sus4, sixths, added ninths and six-nine, every common seventh (major seventh, dominant seventh, minor seventh, minor-major seventh, diminished seventh, half-diminished, seventh suspended, augmented and flat-five sevenths), ninths including the &#9837;9, &#9839;9 and &#9839;11 colours, and elevenths and thirteenths: thirty-eight chord types. A dominant or minor seventh played without its fifth, the everyday guitar voicing, is still named, marked (no 5). Two notes are named as an interval, and a set the dictionary cannot explain in full is shown by its intervals from the bass rather than given a wrong name.
           </div>
         </details>
-        <details>
-          <summary>Is this chord finder free?</summary>
-          <div class="faq-answer">
-            Yes. It is free and runs entirely in your browser.
-          </div>
-        </details>
       </div>
 
       <div class="cta-box">
@@ -288,7 +274,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M3 20.5v-17c0-.83 1-.83 1.5-.5l14 8.5c.5.3.5 1 0 1.3L4.5 21c-.5.33-1.5.33-1.5-.5z"/>
           </svg>
-          Get it Free on Google Play
+          Get it on Google Play
         </a>
       </div>
 
@@ -303,7 +289,7 @@
             <a href="/blog/what-is-a-chord-how-chords-work.html">What Is a Chord? How Chords Work, Why They Matter, and How to Name Any Chord You Play</a>
           </div>
           <div class="related-card">
-            <p class="rc-label">Free tool</p>
+            <p class="rc-label">Tool</p>
             <a href="/tools/tuning-drone.html">Free Online Tuning Drone: Hold Any Note to Practise Intonation</a>
           </div>
           <div class="related-card">
@@ -315,7 +301,7 @@
             <a href="/blog/how-to-practice-increasing-bpm.html">How to Practice Increasing BPM</a>
           </div>
           <div class="related-card">
-            <p class="rc-label">Free tool</p>
+            <p class="rc-label">Tool</p>
             <a href="/tools/tap-tempo-bpm-finder.html">Tap Tempo &amp; BPM Finder</a>
           </div>
         </div>
