@@ -58,6 +58,7 @@ import com.example.metrognome.billing.PurchaseStore
 import com.example.metrognome.ui.screens.TunerScreen
 import com.example.metrognome.ui.theme.MetroGnomeTheme
 import com.example.metrognome.notifications.NotificationOptInTracker
+import com.example.metrognome.notifications.StoreLink
 import com.example.metrognome.notifications.rememberNotificationPermissionState
 import com.example.metrognome.viewmodel.ChordFinderViewModel
 import com.example.metrognome.viewmodel.MetronomeViewModel
@@ -91,6 +92,9 @@ class MainActivity : ComponentActivity() {
         volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         enableEdgeToEdge()
         pendingOpenTab = tabFromIntent(intent)
+        // Only on a real launch: a recreation (rotation, process death) or a relaunch from
+        // Recents re-delivers the same intent, which must not throw the user back to the store.
+        if (savedInstanceState == null) openStoreLinkFrom(intent)
         setContent {
             MetroGnomeTheme {
                 MetroGnomeApp(
@@ -109,6 +113,16 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         pendingOpenTab = tabFromIntent(intent)
+        openStoreLinkFrom(intent)
+    }
+
+    // A notification's `storeUrl` (see StoreLink): opens that Play Store page over the app.
+    private fun openStoreLinkFrom(intent: Intent?) {
+        if (intent == null) return
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        val raw = intent.getStringExtra(StoreLink.EXTRA_STORE_URL) ?: return
+        intent.removeExtra(StoreLink.EXTRA_STORE_URL)
+        StoreLink.open(this, raw)
     }
 
     private fun tabFromIntent(intent: Intent?): AppTab? {

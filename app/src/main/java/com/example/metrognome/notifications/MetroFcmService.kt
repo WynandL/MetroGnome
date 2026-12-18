@@ -22,11 +22,13 @@ import com.google.firebase.messaging.RemoteMessage
  * never called - that path only reaches [onMessageReceived] for data payloads or a
  * foregrounded app).
  *
- * Deep link: an optional `openTab` data key ("gnome", "tuner", "rhythm", or "settings",
- * case-insensitive) opens straight to that tab on tap - see [MainActivity.EXTRA_OPEN_TAB].
+ * Deep links: an optional `openTab` data key (an [com.example.metrognome.AppTab] name: "gnome",
+ * "tuner", "chords", "rhythm" or "settings", case-insensitive) opens straight to that tab on
+ * tap - see [MainActivity.EXTRA_OPEN_TAB]. An optional `storeUrl` (a Play Store app page only,
+ * see [StoreLink]) opens that page on tap, over the app.
  * Only wired up here for the [onMessageReceived] path; when the system posts the
  * notification directly instead (the case above), FCM's SDK automatically copies every
- * data-payload key, `openTab` included, onto the launch Intent's extras itself, so no
+ * data-payload key, `openTab` and `storeUrl` included, onto the launch Intent's extras itself, so no
  * separate handling is needed for that path.
  *
  * No per-device token handling: broadcasting to everyone is done via topic subscription
@@ -43,7 +45,7 @@ class MetroFcmService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
         val title = message.notification?.title ?: message.data["title"] ?: return
         val body = message.notification?.body ?: message.data["body"]
-        showNotification(title, body, message.data["openTab"])
+        showNotification(title, body, message.data["openTab"], message.data[StoreLink.EXTRA_STORE_URL])
     }
 
     /**
@@ -65,7 +67,7 @@ class MetroFcmService : FirebaseMessagingService() {
         if (notificationsGranted) NotificationTopics.subscribeToAllUsers()
     }
 
-    private fun showNotification(title: String, body: String?, openTab: String?) {
+    private fun showNotification(title: String, body: String?, openTab: String?, storeUrl: String?) {
         NotificationChannels.ensureCreated(this)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -81,6 +83,7 @@ class MetroFcmService : FirebaseMessagingService() {
             Intent(this, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                 if (openTab != null) putExtra(MainActivity.EXTRA_OPEN_TAB, openTab)
+                if (storeUrl != null) putExtra(StoreLink.EXTRA_STORE_URL, storeUrl)
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
