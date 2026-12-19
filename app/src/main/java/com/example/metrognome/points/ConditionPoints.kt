@@ -18,6 +18,9 @@ import com.example.metrognome.ui.components.metro_items.UnlockCondition
 
 /** The Gnotes value that satisfying this condition corresponds to. */
 fun UnlockCondition.pointsEquivalent(): Int = when (this) {
+    // A one-off first action, not a Gnotes-earning activity.
+    is UnlockCondition.MetronomeStops -> 0
+
     is UnlockCondition.MetronomeSeconds ->
         (required / 60L * PointsConfig.METRONOME_PER_MINUTE).toInt()
 
@@ -68,6 +71,9 @@ fun UnlockCondition.pointsDisplayText(): String {
     val pts  = pointsEquivalent()
     val name = if (pts == 1) PointsConfig.CURRENCY_NAME_SINGULAR else PointsConfig.CURRENCY_NAME
     return when (this) {
+        is UnlockCondition.MetronomeStops ->
+            if (required == 1) "Play and stop the metronome" else "Play and stop the metronome $required times"
+
         is UnlockCondition.MetronomeSeconds ->
             "Earn $pts $name from Metronome"
 

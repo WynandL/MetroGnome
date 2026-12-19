@@ -59,6 +59,7 @@ class ActivitySummaryLogger(context: Context) {
             practiceSessionsCompleted     = tracker.practiceSessionsCompleted(),
             speedTrainerSessionsCompleted = tracker.speedTrainingSessionsCompleted(),
             speedTrainerDays              = tracker.speedTrainerDays(),
+            metronomeStops                = tracker.metronomeStops(),
             performanceBonusPoints        = tracker.performanceBonusPoints(),
             micChecksCompleted            = tracker.micChecksCompleted(),
             chordsDiscovered              = tracker.chordsDiscoveredSet(),
@@ -83,7 +84,7 @@ class ActivitySummaryLogger(context: Context) {
             appendLine("=== Activity Summary ===")
             appendLine("captured   : ${s.capturedAtMs}")
             appendLine("usage days : ${s.distinctUsageDays}  (install days: ${s.daysSinceInstall})")
-            appendLine("metronome  : ${s.metronomeSeconds}s")
+            appendLine("metronome  : ${s.metronomeSeconds}s  stops: ${s.metronomeStops}")
             appendLine("tuner      : ${s.tunerSeconds}s  notes: ${s.tunerNotesLocked}  feedback: ${s.tunerFeedbackGiven}")
             appendLine("drone      : ${s.droneSeconds}s  mic checks: ${s.micChecksCompleted}")
             appendLine("chords     : named ${s.chordsNamed} (mic ${s.chordsNamedByMic}, tap ${s.chordsNamedByTap})  distinct: ${s.chordsDiscovered.size}")

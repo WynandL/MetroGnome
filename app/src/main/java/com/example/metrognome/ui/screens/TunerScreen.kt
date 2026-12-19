@@ -192,6 +192,9 @@ fun TunerScreen(
             micPermanentlyDenied = !androidx.core.app.ActivityCompat
                 .shouldShowRequestPermissionRationale(activity, Manifest.permission.RECORD_AUDIO)
         }
+        com.example.metrognome.analytics.AnalyticsTracker.logMicPermissionResult(
+            "tuner", granted, permanent = !granted && micPermanentlyDenied,
+        )
     }
 
     DisposableEffect(micGranted) {

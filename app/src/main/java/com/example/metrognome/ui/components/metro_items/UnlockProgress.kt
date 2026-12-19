@@ -17,6 +17,9 @@ package com.example.metrognome.ui.components.metro_items
 
 /** Fraction [0f, 1f] of the way toward satisfying this condition. */
 fun UnlockCondition.unlockProgress(tracker: MetroItemTracker): Float = when (this) {
+    is UnlockCondition.MetronomeStops ->
+        (tracker.metronomeStops().toFloat() / required).coerceIn(0f, 1f)
+
     is UnlockCondition.MetronomeSeconds ->
         (tracker.metronomeSeconds().toFloat() / required).coerceIn(0f, 1f)
 
@@ -70,6 +73,9 @@ fun UnlockCondition.unlockProgress(tracker: MetroItemTracker): Float = when (thi
  * always unlocked and therefore never in the locked state of the catalog).
  */
 fun UnlockCondition.progressLabel(tracker: MetroItemTracker): String = when (this) {
+    is UnlockCondition.MetronomeStops ->
+        "${tracker.metronomeStops().coerceAtMost(required)} / $required metronome run${if (required != 1) "s" else ""}"
+
     is UnlockCondition.MetronomeSeconds -> {
         val reqMins = required / 60L
         if (reqMins >= 60L) {

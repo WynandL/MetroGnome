@@ -86,6 +86,9 @@ data class ActivitySummary(
     /** Distinct practice days with a completed Speed Trainer session (from 2026-11-19). */
     val speedTrainerDays: Int = 0,
 
+    /** Times the metronome was stopped (from 2026-12-19; read as 1 with older metronome time). */
+    val metronomeStops: Int = 0,
+
     /** Lifetime graded timing-bonus points (raw input to the "Timing Bonus" Gnotes). */
     val performanceBonusPoints: Int,
 

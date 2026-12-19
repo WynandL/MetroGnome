@@ -20,6 +20,7 @@ import com.example.metrognome.ui.components.metro_items.items.StudioMic
 import com.example.metrognome.ui.components.metro_items.items.CheekTattoo
 import com.example.metrognome.ui.components.metro_items.items.DroneBee
 import com.example.metrognome.ui.components.metro_items.items.AcousticGuitar
+import com.example.metrognome.ui.components.metro_items.items.NightBackdrop
 
 /**
  * Single source of truth for every cosmetic item and its unlock condition.
@@ -45,6 +46,11 @@ val METRO_ITEM_REGISTRY: List<MetroItemEntry> = listOf(
 
     // ── Wearables ─────────────────────────────────────────────────────────────
     MetroItemEntry(GoldEarring,      UnlockCondition.MetronomeSeconds(300)),        // 5 min
+    // The Night Backdrop draws behind everything: it must stay the FIRST background (not
+    // body-attached) entry, since this list's order is the background draw order. It is the
+    // first unlock (the first metronome stop): most new players do that in their first minute,
+    // so they earn something before deciding whether to keep the app (dev, 2026-12-19).
+    MetroItemEntry(NightBackdrop,    UnlockCondition.MetronomeStops(1)),
     // 15 min (2026-11-19): fills the gap the analytics showed between the earring (117
     // users in six weeks) and the watch (20), so a new player meets a second unlock in their
     // first real session. Perches on the far shoulder, clear of the lapel pin and the mic.

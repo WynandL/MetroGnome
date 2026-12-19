@@ -61,6 +61,7 @@ class ActivitySummaryRestorer(private val context: Context) {
             putInt("tuner_feedback_count",      s.tunerFeedbackGiven)
             putInt("speed_training_sessions",   s.speedTrainerSessionsCompleted)
             putInt("speed_trainer_days",        s.speedTrainerDays)
+            putInt("metronome_stops",           s.metronomeStops)
             putInt("performance_bonus_points",  s.performanceBonusPoints)
             putInt("mic_checks_completed",      s.micChecksCompleted)
             putStringSet("chords_discovered",   s.chordsDiscovered)
@@ -148,6 +149,7 @@ internal fun mergeSummaries(local: ActivitySummary, incoming: ActivitySummary): 
         practiceSessionsCompleted     = max(local.practiceSessionsCompleted, incoming.practiceSessionsCompleted),
         speedTrainerSessionsCompleted = max(local.speedTrainerSessionsCompleted, incoming.speedTrainerSessionsCompleted),
         speedTrainerDays              = max(local.speedTrainerDays, incoming.speedTrainerDays),
+        metronomeStops                = max(local.metronomeStops, incoming.metronomeStops),
         performanceBonusPoints        = max(local.performanceBonusPoints, incoming.performanceBonusPoints),
         micChecksCompleted            = max(local.micChecksCompleted, incoming.micChecksCompleted),
         chordsDiscovered              = local.chordsDiscovered + incoming.chordsDiscovered,

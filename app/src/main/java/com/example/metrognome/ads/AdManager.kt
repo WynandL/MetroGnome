@@ -127,6 +127,12 @@ class AdManager(private val context: Context) {
         loadedAd = null
         adBreakInFlight = true
         recordShow(placement, sessionSeconds)
+        com.example.metrognome.analytics.AnalyticsTracker.logInterstitialShown(
+            placement = placement.key,
+            appDays = loyaltyDays(),
+            lifetimeShows = prefs.getInt(KEY_TOTAL_SHOWS, 0),
+            sessionSeconds = sessionSeconds,
+        )
         AdBreakQueue.post()
 
         Handler(Looper.getMainLooper()).postDelayed({

@@ -44,6 +44,7 @@ class MetroItemTracker(context: Context) {
         // 2026-11-19 for the Speed Trainer item, which follows the Music Stand's rule: five
         // days, not five sessions. Counting starts with this version.
         private const val KEY_SPEED_TRAINER_DAYS      = "speed_trainer_days"
+        private const val KEY_METRONOME_STOPS         = "metronome_stops"
         private const val KEY_SPEED_TRAINER_LAST_DAY  = "speed_trainer_last_day"
         private const val KEY_SPEED_TRAINER_SECONDS   = "speed_trainer_seconds"
         private const val KEY_PERFORMANCE_BONUS       = "performance_bonus_points"
@@ -87,6 +88,11 @@ class MetroItemTracker(context: Context) {
     fun addMetronomeSeconds(seconds: Long) {
         val current = prefs.getLong(KEY_METRONOME_SECONDS, 0L)
         prefs.edit { putLong(KEY_METRONOME_SECONDS, current + seconds) }
+    }
+
+    /** The metronome was stopped after playing (every stop path, a session's included). */
+    fun recordMetronomeStop() {
+        prefs.edit { putInt(KEY_METRONOME_STOPS, prefs.getInt(KEY_METRONOME_STOPS, 0) + 1) }
     }
 
     /** Add [seconds] to the cumulative tuner listening time. */
@@ -200,6 +206,16 @@ class MetroItemTracker(context: Context) {
     // ── Readers ───────────────────────────────────────────────────────────────
 
     fun metronomeSeconds(): Long    = prefs.getLong(KEY_METRONOME_SECONDS, 0L)
+
+    /**
+     * Times the metronome was stopped. Counted from 2026-12-19; anyone with metronome time from
+     * before then has stopped it at least once, so they read as 1 (and unlock on their next
+     * launch, as the dev asked).
+     */
+    fun metronomeStops(): Int {
+        val stored = prefs.getInt(KEY_METRONOME_STOPS, 0)
+        return if (stored == 0 && metronomeSeconds() > 0L) 1 else stored
+    }
     fun tunerSeconds(): Long        = prefs.getLong(KEY_TUNER_SECONDS, 0L)
     fun droneSeconds(): Long        = prefs.getLong(KEY_DRONE_SECONDS, 0L)
     fun tunerNotesLocked(): Int     = prefs.getInt(KEY_TUNER_NOTES_LOCKED, 0)
@@ -267,6 +283,7 @@ class MetroItemTracker(context: Context) {
         if (isCheatModeEnabled()) return true
         return when (condition) {
             is UnlockCondition.MetronomeSeconds        -> metronomeSeconds() >= condition.required
+            is UnlockCondition.MetronomeStops          -> metronomeStops() >= condition.required
             is UnlockCondition.TunerSeconds            -> tunerSeconds() >= condition.required
             is UnlockCondition.DroneSeconds            -> droneSeconds() >= condition.required
             is UnlockCondition.RhythmGamesCompleted    -> gamesCompleted() >= condition.required
@@ -339,6 +356,7 @@ class MetroItemTracker(context: Context) {
             remove(KEY_TUNER_FEEDBACK)
             remove(KEY_SPEED_TRAINING_SESSIONS)
             remove(KEY_SPEED_TRAINER_DAYS)
+            remove(KEY_METRONOME_STOPS)
             remove(KEY_SPEED_TRAINER_LAST_DAY)
             remove(KEY_SPEED_TRAINER_SECONDS)
             remove(KEY_PERFORMANCE_BONUS)

@@ -1,5 +1,6 @@
 package com.example.metrognome.ui.components
 
+import com.example.metrognome.ui.components.metro_items.items.NightBackdrop
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -208,6 +209,8 @@ fun GnomeCanvas(
 
         // Background items (scene decoration — not body-attached), behind Metro
         activeItems.filter { !it.isBodyAttached && !it.isForeground }.forEach { item ->
+            // The Night Backdrop can be switched off in Settings without losing the item.
+            if (item === NightBackdrop && com.example.metrognome.ui.backdrop.BackdropChoice.off) return@forEach
             with(item) { draw(u, canvasCx, canvasBaseY) }
         }
 

@@ -44,6 +44,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.metrognome.ui.components.metro_items.MetroItemEntry
+import com.example.metrognome.ui.components.metro_items.items.NightBackdrop
+import com.example.metrognome.ui.backdrop.BackdropChoice
+import com.example.metrognome.ui.backdrop.BackdropChooser
 import com.example.metrognome.ui.components.metro_items.displayText
 import com.example.metrognome.ui.components.AppCardDefaults
 import com.example.metrognome.ui.components.PrimaryButton
@@ -131,6 +134,10 @@ fun UnlockCelebrationOverlay(
     entry: MetroItemEntry,
     onDismiss: () -> Unit,
 ) {
+    if (entry.item === NightBackdrop) {
+        NightBackdropCelebration(entry, onDismiss)
+        return
+    }
     CelebrationCard(onBack = onDismiss, key = entry) {
         OverlayEyebrow("✦  NEW ITEM UNLOCKED  ✦", color = AppColors.gold)
 
@@ -165,6 +172,45 @@ fun UnlockCelebrationOverlay(
 
         Spacer(Modifier.height(26.dp))
 
+        PrimaryButton("Sweet!", onDismiss, Modifier.fillMaxWidth(0.65f))
+    }
+}
+
+/**
+ * The Night Backdrop's unlock is also where the view is first chosen (dev, 2026-12-19): the
+ * same celebration card, with the picker of Settings' backdrop dialog in place of the item
+ * preview, so the first thing a new player earns is something they shape. Picks save at once
+ * ([BackdropChoice.choose]); Sweet! closes and marks it celebrated as any unlock does.
+ */
+@Composable
+private fun NightBackdropCelebration(entry: MetroItemEntry, onDismiss: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    // The card must show Sweet! without scrolling on a 640 dp phone: the preview takes about a
+    // fifth of the window (110 to 180 dp), and the view's line is left to Settings' dialog
+    // (the keys and the preview already say which view it is). The card still scrolls below that.
+    val windowDp = with(androidx.compose.ui.platform.LocalDensity.current) {
+        androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height.toDp()
+    }
+    val previewHeight = (windowDp * 0.2f).coerceIn(110.dp, 180.dp)
+    CelebrationCard(onBack = onDismiss, key = entry) {
+        OverlayEyebrow("✦  NEW ITEM UNLOCKED  ✦", color = AppColors.gold)
+        Spacer(Modifier.height(20.dp))
+        DialogTitle(entry.item.displayName)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = entry.item.earnedMessage,
+            color = AppColors.textSecondary,
+            fontSize = 14.sp,
+            textAlign = TextAlign.Center,
+            lineHeight = 21.sp,
+        )
+        Spacer(Modifier.height(16.dp))
+        BackdropChooser(
+            onChoose = { BackdropChoice.choose(context, it, unlocked = true) },
+            previewHeight = previewHeight,
+            showBlurb = false,
+        )
+        Spacer(Modifier.height(26.dp))
         PrimaryButton("Sweet!", onDismiss, Modifier.fillMaxWidth(0.65f))
     }
 }

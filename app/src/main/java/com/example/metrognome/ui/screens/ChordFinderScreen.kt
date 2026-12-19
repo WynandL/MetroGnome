@@ -156,6 +156,9 @@ fun ChordFinderScreen(
             micPermanentlyDenied = !androidx.core.app.ActivityCompat
                 .shouldShowRequestPermissionRationale(activity, Manifest.permission.RECORD_AUDIO)
         }
+        com.example.metrognome.analytics.AnalyticsTracker.logMicPermissionResult(
+            "chords", granted, permanent = !granted && micPermanentlyDenied,
+        )
     }
 
     // Re-read the grant whenever the app comes back to the foreground: the only way past

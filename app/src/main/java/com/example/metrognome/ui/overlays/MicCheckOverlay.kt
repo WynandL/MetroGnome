@@ -113,6 +113,10 @@ fun MicCheckOverlay(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
+        val permanent = !granted && (context as? android.app.Activity)?.let {
+            !androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.RECORD_AUDIO)
+        } == true
+        com.example.metrognome.analytics.AnalyticsTracker.logMicPermissionResult("groove_check", granted, permanent)
         if (granted) { permissionDenied = false; MicCheckQuiet.request(); selfTest.run() }
         else permissionDenied = true
     }

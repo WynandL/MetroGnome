@@ -78,6 +78,9 @@ fun rememberMicPermissionRecovery(): MicPermissionRecovery {
             micPermanentlyDenied = !ActivityCompat
                 .shouldShowRequestPermissionRationale(activity, Manifest.permission.RECORD_AUDIO)
         }
+        com.example.metrognome.analytics.AnalyticsTracker.logMicPermissionResult(
+            "session", granted, permanent = !granted && micPermanentlyDenied,
+        )
         pendingStart?.invoke()
         pendingStart = null
     }

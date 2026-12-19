@@ -71,6 +71,60 @@ object AnalyticsTracker {
         }
     }
 
+    /**
+     * The player picked a backdrop view in Settings. [style]/[previous] are
+     * [com.example.metrognome.ui.scene.Backdrop.slug]s or "off"; [unlocked] says whether the Night
+     * Backdrop was already showing on Home (a pick before the unlock is a look-through).
+     */
+    fun logBackdropChanged(style: String, previous: String, unlocked: Boolean) {
+        Firebase.analytics.logEvent("backdrop_changed") {
+            param("backdrop", style)
+            param("previous", previous)
+            param("unlocked", if (unlocked) 1L else 0L)
+        }
+    }
+
+    /**
+     * A tab became the one on screen. Sent as Firebase's own `screen_view` with the tab as
+     * `screen_name`, so the Pages and screens report shows tabs instead of one "MainActivity"
+     * (all five tabs live in that one activity). Needs no custom definition.
+     */
+    fun logTabView(tab: String) {
+        Firebase.analytics.logEvent(com.google.firebase.analytics.FirebaseAnalytics.Event.SCREEN_VIEW) {
+            param(com.google.firebase.analytics.FirebaseAnalytics.Param.SCREEN_NAME, tab)
+            param(com.google.firebase.analytics.FirebaseAnalytics.Param.SCREEN_CLASS, "MainActivity")
+        }
+    }
+
+    /**
+     * An interstitial was committed (it shows 3 s later unless ads switched off meanwhile).
+     * Firebase's automatic `ad_impression` says an ad was seen but not where or how early in
+     * someone's life with the app; [appDays] (distinct usage days, 1 on the install day) and
+     * [lifetimeShows] (this one included) let uninstalls be compared with ads seen early.
+     */
+    fun logInterstitialShown(placement: String, appDays: Int, lifetimeShows: Int, sessionSeconds: Int) {
+        Firebase.analytics.logEvent("interstitial_shown") {
+            param("placement", placement)
+            param("app_days", appDays.toLong())
+            param("lifetime_shows", lifetimeShows.toLong())
+            param("session_seconds", sessionSeconds.toLong())
+        }
+    }
+
+    /**
+     * The system microphone prompt was answered. [source]: tuner, chords, groove_check (the
+     * Groove Check overlay), session (a Practice, Speed Trainer or Rhythm start, the nudge pill
+     * or the Settings toggle, via MicPermissionRecovery).
+     * [permanent] is true when Android will not ask again (the next ask opens App Settings).
+     */
+    fun logMicPermissionResult(source: String, granted: Boolean, permanent: Boolean) {
+        Firebase.analytics.logEvent("mic_permission_result") {
+            param("source", source)
+            param("granted", if (granted) 1L else 0L)
+            param("permanent", if (permanent) 1L else 0L)
+        }
+    }
+
     /** [soundSlug] is [com.example.metrognome.billing.ClickSound.slug], e.g. "kalimba". */
     fun logSoundChanged(soundSlug: String, source: String) {
         Firebase.analytics.logEvent("sound_changed") {

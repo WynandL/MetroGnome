@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -305,9 +306,19 @@ fun MetroGnomeApp(
     CompositionLocalProvider(LocalHaptics provides hapticEngine) {
     Box(modifier = Modifier.fillMaxSize()) {
     // The tab's screen, shared by both navigation layouts below.
+    // One saved-state slot per tab: everything a tab keeps with rememberSaveable (its scroll
+    // position above all, since rememberScrollState and rememberLazyListState are saveable)
+    // survives leaving the tab and coming back, and the app being killed in the background.
+    // Without it a tab's state left composition on every switch and each page reopened at the
+    // top. A screen opts in simply by keeping its state saveable; nothing else is needed.
+    // One screen_view per tab shown (GA4 otherwise sees only "MainActivity"). Keyed on the
+    // tab, so a recreation re-sends the tab in view, as an activity's own screen_view would.
+    LaunchedEffect(currentTab) { AnalyticsTracker.logTabView(currentTab.name.lowercase()) }
+    val tabStates = rememberSaveableStateHolder()
     val tabContent: @Composable () -> Unit = {
         // Measured so the app's snackbars sit just above the navigation bar.
         Box(Modifier.fillMaxSize().snackbarContentBounds()) {
+        tabStates.SaveableStateProvider(currentTab.name) {
         when (currentTab) {
             AppTab.GNOME -> MetronomeScreen(
                 vm = metronomeVm,
@@ -370,6 +381,7 @@ fun MetroGnomeApp(
                 onStopTunerSimulation = tunerVm::debugStopSimulation,
                 notificationPermission = notificationPermission,
             )
+        }
         }
         }
     }

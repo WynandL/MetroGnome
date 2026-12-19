@@ -73,6 +73,12 @@ private const val AD_FREE_TICK_MS = 20_000L
 class MetronomeViewModel(app: Application) : AndroidViewModel(app) {
 
     private val prefs = app.getSharedPreferences("metrognome_prefs", Context.MODE_PRIVATE)
+
+    // Metro's backdrop view (the Night Backdrop item). Loaded here, right after prefs, so the
+    // first frame of Home already draws the player's choice; see [setBackdrop].
+    init {
+        com.example.metrognome.ui.backdrop.BackdropChoice.load(app)
+    }
     private val engine = MetronomeEngine()
     val itemTracker = MetroItemTracker(app)
     private val dailyLog    = com.example.metrognome.points.DailyActivityLog(app)
@@ -1008,6 +1014,10 @@ class MetronomeViewModel(app: Application) : AndroidViewModel(app) {
         _isPlaying.value = false
         AnalyticsTracker.logMetronomeStopped()
         _currentBeat.value = 0
+        // The first stop unlocks the Night Backdrop (the first unlock, so a new player earns
+        // something in the first minute); the popup shows straight away.
+        itemTracker.recordMetronomeStop()
+        checkForNewUnlocks()
     }
 
     private fun startPlayTimer() {
@@ -1161,6 +1171,18 @@ class MetronomeViewModel(app: Application) : AndroidViewModel(app) {
     fun setFlashOnBeat(on: Boolean) {
         _flashOnBeat.value = on
         prefs.edit { putBoolean("flash", on) }
+    }
+
+    /**
+     * Metro's backdrop view, chosen in Settings. Stored even while the Night Backdrop is still
+     * locked (the player may look through the views first); the scene shows it once unlocked.
+     */
+    /** [style] null turns the backdrop off (the last view is kept for when it comes back). */
+    fun setBackdrop(style: com.example.metrognome.ui.scene.Backdrop?) {
+        com.example.metrognome.ui.backdrop.BackdropChoice.choose(
+            getApplication(), style,
+            unlocked = com.example.metrognome.ui.components.metro_items.items.NightBackdrop.id in _activeItemIds.value,
+        )
     }
 
     fun toggleMute() {

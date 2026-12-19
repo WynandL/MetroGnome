@@ -51,6 +51,9 @@ import com.example.metrognome.ui.overlays.MicCheckOverlay
 import com.example.metrognome.ui.components.MicOptIn
 import com.example.metrognome.ui.components.rememberMicPermissionRecovery
 import com.example.metrognome.ui.components.metro_items.METRO_ITEM_REGISTRY
+import com.example.metrognome.ui.components.metro_items.progressLabel
+import com.example.metrognome.ui.components.metro_items.unlockProgress
+import com.example.metrognome.ui.components.metro_items.displayText
 import com.example.metrognome.billing.PurchasableItemDef
 import com.example.metrognome.billing.PURCHASABLE_ITEM_REGISTRY
 import com.example.metrognome.ui.components.OwnedBadge
@@ -217,6 +220,34 @@ fun SettingsScreen(
             }
             Spacer(Modifier.height(CardGap))
             SettingsCard("Items") {
+
+                // Metro's backdrop: the Night Backdrop item's four views, above Glissie.
+                val backdropEntry = remember {
+                    METRO_ITEM_REGISTRY.first { it.item.id == com.example.metrognome.ui.components.metro_items.items.NightBackdrop.id }
+                }
+                val backdropUnlocked = backdropEntry.item.id in activeItemIds
+                val backdropUnlockText = remember { backdropEntry.condition.displayText() }
+                val backdropProgress = remember(activeItemIds) { backdropEntry.condition.unlockProgress(vm.itemTracker) }
+                val backdropProgressLabel = remember(activeItemIds) { backdropEntry.condition.progressLabel(vm.itemTracker) }
+                // Plain remember: the picker closes when the tab is left.
+                var showBackdropDialog by remember { mutableStateOf(false) }
+                com.example.metrognome.ui.backdrop.BackdropSection(
+                    unlocked = backdropUnlocked,
+                    unlockText = backdropUnlockText,
+                    progress = backdropProgress,
+                    progressLabel = backdropProgressLabel,
+                    onOpen = { showBackdropDialog = true },
+                )
+                if (showBackdropDialog) {
+                    com.example.metrognome.ui.backdrop.BackdropDialog(
+                        unlocked = backdropUnlocked,
+                        unlockText = backdropUnlockText,
+                        progress = backdropProgress,
+                        progressLabel = backdropProgressLabel,
+                        onChoose = vm::setBackdrop,
+                        onDismiss = { showBackdropDialog = false },
+                    )
+                }
 
                 PURCHASABLE_ITEM_REGISTRY.forEach { def ->
                     val alreadyUnlocked = def.itemId in activeItemIds

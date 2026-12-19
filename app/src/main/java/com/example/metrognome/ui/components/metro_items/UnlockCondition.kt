@@ -27,6 +27,9 @@ sealed class UnlockCondition {
     /** Total cumulative metronome play-time in seconds. */
     data class MetronomeSeconds(val required: Long) : UnlockCondition()
 
+    /** Times the metronome was stopped after playing (the first-session unlock, 2026-12-19). */
+    data class MetronomeStops(val required: Int) : UnlockCondition()
+
     /** Number of rhythm games fully completed (reached RESULT screen). */
     data class RhythmGamesCompleted(val required: Int) : UnlockCondition()
 
@@ -100,6 +103,8 @@ sealed class UnlockCondition {
  * was removed from that interface precisely to prevent two sources diverging.
  */
 fun UnlockCondition.displayText(): String = when (this) {
+    is UnlockCondition.MetronomeStops ->
+        if (required == 1) "Play and stop the metronome" else "Play and stop the metronome $required times"
     is UnlockCondition.MetronomeSeconds -> {
         val mins = required / 60
         val hrs  = mins / 60
