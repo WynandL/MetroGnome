@@ -199,7 +199,7 @@ fun FeedbackQuestion(
  * the obvious things to press.
  */
 @Composable
-private fun QuietCloseButton(onClick: () -> Unit) {
+internal fun QuietCloseButton(onClick: () -> Unit) {
     IconButton(onClick = onClick, modifier = Modifier.size(40.dp)) {
         AppIcon(
             glyph = AppIcons.Close,

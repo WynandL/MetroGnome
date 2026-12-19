@@ -184,6 +184,8 @@ data class SelfTestReport(
     /** The latency this device had stored before the run, and the gate logic that stored it. */
     val previousLatencyMs: Float? = null,
     val previousGateVersion: Int? = null,
+    /** A FAIL on a device that already held a PASS, which was kept (see recordFailureKeepingPass). */
+    val keptEarlierCalibration: Boolean = false,
 ) {
     /**
      * The graded believability outcome. ABORT is reported through [verdict], not here;
@@ -274,6 +276,12 @@ object SelfTestThresholds {
      *      2 to 4 ms residuals), and each phase anchors on the steady output timestamps instead
      *      of the first one, which shifted whole phases by up to ~45 ms on some phones (2026-12-19).
      */
+    /**
+     * Passes stored by an older gate logic than this are invited to rerun once: version 6 brought
+     * the steady output anchor, which on the dev's S926B removed a ~10 ms constant error in 3 of 5 runs.
+     */
+    const val RECHECK_BELOW_GATE_VERSION = 6
+
     const val GATE_LOGIC_VERSION = 6
 
 

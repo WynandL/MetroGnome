@@ -136,6 +136,36 @@ class SelfTestCalibrationStore(context: Context) {
     val gateVersion: Int?
         get() = if (prefs.contains(KEY_GATE_VERSION)) prefs.getInt(KEY_GATE_VERSION, 0) else null
 
+    /**
+     * A pass measured before [SelfTestThresholds.RECHECK_BELOW_GATE_VERSION] (the steady output
+     * anchor), not yet rechecked or declined: the session strip invites one rerun. Any finished
+     * run ends it (a PASS stores the new version, a FAIL keeps the pass and marks it done).
+     */
+    val needsRecheck: Boolean
+        get() = isCalibrated &&
+            prefs.getString(KEY_VERDICT, null) == CheckStatus.PASS.name &&
+            (gateVersion ?: 0) < SelfTestThresholds.RECHECK_BELOW_GATE_VERSION &&
+            !prefs.getBoolean(KEY_RECHECK_DONE, false)
+
+    /** "Not now" on the recheck invitation: never shown again on this pass. */
+    fun declineRecheck() {
+        prefs.edit(commit = true) { putBoolean(KEY_RECHECK_DONE, true) }
+    }
+
+    /**
+     * Records a failed run. A device already holding a PASS keeps it (dev decision 2026-12-19:
+     * a rerun, which the app now invites, must never take away a calibration that worked; a
+     * noisy room is the usual cause) and returns true; otherwise the outcome is stored as FAIL.
+     */
+    fun recordFailureKeepingPass(): Boolean {
+        if (isCalibrated && prefs.getString(KEY_VERDICT, null) == CheckStatus.PASS.name) {
+            prefs.edit(commit = true) { putBoolean(KEY_RECHECK_DONE, true) }
+            return true
+        }
+        recordFailure()
+        return false
+    }
+
     fun recordFailure() {
         prefs.edit {
             remove(KEY_LATENCY_MS)
@@ -163,5 +193,6 @@ class SelfTestCalibrationStore(context: Context) {
         private const val KEY_CLAP_RATIO = "clap_band_ratio"
         private const val KEY_CLAP_FLATNESS = "clap_flatness_min"
         private const val KEY_GATE_VERSION = "gate_logic_version"
+        private const val KEY_RECHECK_DONE = "recheck_done"
     }
 }

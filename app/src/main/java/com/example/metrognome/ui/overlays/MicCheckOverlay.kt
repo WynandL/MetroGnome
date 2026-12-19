@@ -233,6 +233,11 @@ fun MicCheckOverlay(
                         onCancel = onDismiss,
                     )
 
+                    // A rerun that failed on a phone that had already passed: the earlier
+                    // setup stays (a noisy room is the usual cause), so say that, not "off".
+                    report.verdict == CheckStatus.FAIL && report.keptEarlierCalibration ->
+                        KeptContent(onDone = onDismiss, onRetry = { start() })
+
                     report.verdict == CheckStatus.FAIL &&
                         NoteCode.NO_OUTPUT_TIMESTAMP in report.notes -> UnmeasurableContent(onDismiss = onDismiss)
 
@@ -344,6 +349,25 @@ private fun PassContent(onDone: () -> Unit) {
     )
     Spacer(Modifier.height(22.dp))
     PrimaryButton("Done", onDone, Modifier.fillMaxWidth())
+}
+
+@Composable
+private fun KeptContent(onDone: () -> Unit, onRetry: () -> Unit) {
+    ResultIcon(AppColors.gold, AppColors.goldTint, AppIcons.MusicNote)
+    Spacer(Modifier.height(12.dp))
+    DialogTitle("Kept your earlier setup")
+    Spacer(Modifier.height(6.dp))
+    Text(
+        "This run didn't come through clearly, so Metro keeps the timing it measured before. " +
+            "Mic features stay on. A quieter spot usually helps if you'd like to try again.",
+        color = AppColors.textSecondary, fontSize = 13.sp, lineHeight = 19.sp,
+        textAlign = TextAlign.Center,
+    )
+    Spacer(Modifier.height(22.dp))
+    TwoButtonRow(
+        secondaryLabel = "Try again", onSecondary = onRetry,
+        primaryLabel = "Done", onPrimary = onDone,
+    )
 }
 
 @Composable

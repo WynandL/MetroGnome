@@ -50,6 +50,8 @@ class MicCalibration private constructor(
     val calibratedRoute: AudioRoute,
     /** The output route at the moment of [read]. */
     val currentRoute: AudioRoute,
+    /** An old pass invited to rerun once (see [SelfTestCalibrationStore.needsRecheck]). */
+    val needsRecheck: Boolean = false,
 ) {
     /** The mic should run now: the user turned it on AND a passing calibration exists. */
     val isActive: Boolean get() = enabled && isCalibrated
@@ -69,6 +71,7 @@ class MicCalibration private constructor(
                 clapFlatnessMin = store.clapFlatnessMin,
                 calibratedRoute = store.route,
                 currentRoute = AudioRouteMonitor(context).currentRoute(),
+                needsRecheck = store.needsRecheck,
             )
         }
     }

@@ -108,6 +108,7 @@ object MicCheckReporter {
         "anchor_spread_ms"          to r.anchorSpreadMs.map { it.cloud() },
         "previous_latency_ms"       to r.previousLatencyMs.cloud(),
         "previous_gate_version"     to r.previousGateVersion,
+        "kept_earlier_calibration"  to r.keptEarlierCalibration,
 
         // ── Context ──
         // Codes only (e.g. "D2") to keep rows short and scannable side by side -

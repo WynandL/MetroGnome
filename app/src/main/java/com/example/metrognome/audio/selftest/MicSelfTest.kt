@@ -357,7 +357,11 @@ class MicSelfTest(context: Context) {
                     clapFlatnessMin = deviceClapFlatnessMin(report.spectralMargins),
                 )
             }
-            CheckStatus.FAIL -> store.recordFailure()
+            CheckStatus.FAIL -> if (store.recordFailureKeepingPass()) {
+                val kept = report.copy(keptEarlierCalibration = true)
+                _state.value = SelfTestUiState(phase = SelfTestPhase.DONE, running = false, report = kept)
+                return
+            }
             else -> { /* transient */ }
         }
         _state.value = SelfTestUiState(phase = SelfTestPhase.DONE, running = false, report = report)

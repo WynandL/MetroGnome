@@ -29,6 +29,7 @@ import androidx.core.content.ContextCompat
 import com.example.metrognome.audio.selftest.AudioRoute
 import com.example.metrognome.audio.selftest.AudioRouteMonitor
 import com.example.metrognome.audio.selftest.MicCalibration
+import com.example.metrognome.audio.selftest.SelfTestCalibrationStore
 import com.example.metrognome.ui.components.metro_items.MetroItemTracker
 import com.example.metrognome.ui.theme.AppColors
 
@@ -107,8 +108,20 @@ fun MicTimingNudge(
         onDispose { monitor.stop() }
     }
 
+    // An old pass invited to rerun once; "Not now" or any finished run ends it for good.
+    var recheckDeclined by remember { mutableStateOf(false) }
+
     when {
         cal.isActive && micGranted && route != cal.calibratedRoute -> WrongRouteReminder(modifier, route)
+        cal.isActive && micGranted && cal.needsRecheck && onStartCheck != null && !recheckDeclined ->
+            RecheckCta(
+                modifier = modifier,
+                onStartCheck = onStartCheck,
+                onDecline = {
+                    SelfTestCalibrationStore(context).declineRecheck()
+                    recheckDeclined = true
+                },
+            )
         cal.isActive && micGranted -> ActiveReminder(modifier)
         cal.isActive && !micGranted -> PermissionNeededReminder(modifier, onFixPermission)
         onStartCheck != null && checksDone == 0 -> StartCheckCta(modifier, onStartCheck)
@@ -247,6 +260,50 @@ private fun PermissionNeededReminder(modifier: Modifier, onFix: (() -> Unit)?) {
                 modifier = Modifier.size(16.dp),
             )
         }
+    }
+}
+
+/**
+ * A pass measured before the steady output anchor (gate logic 6) is invited to run the check
+ * once more: on the dev's phone the old anchor set the constant ~10 ms off in 3 of 5 runs. A
+ * failed rerun keeps the earlier pass, so the invitation can never take mic timing away.
+ */
+@Composable
+private fun RecheckCta(modifier: Modifier, onStartCheck: () -> Unit, onDecline: () -> Unit) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 12.dp)
+            .clip(AppRadius.Button)
+            .background(AppColors.goldTint)
+            .clickable(onClick = onStartCheck)
+            .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        AppIcon(
+            glyph = AppIcons.Mic,
+            contentDescription = null,
+            tint = AppColors.gold,
+            modifier = Modifier.size(15.dp),
+        )
+        Column(modifier = Modifier.weight(1f).padding(vertical = 7.dp)) {
+            Text(
+                "Groove Check got sharper",
+                color = AppColors.textSecondary,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                "Run it again, about a minute",
+                color = AppColors.textMuted,
+                fontSize = 10.sp,
+                lineHeight = 14.sp,
+                modifier = Modifier.padding(top = 1.dp),
+            )
+        }
+        QuietCloseButton(onClick = onDecline)
     }
 }
 
