@@ -256,8 +256,12 @@ object SelfTestThresholds {
      *  5 - the ratio axis is measured as high/max(low, accent), exactly what ClapDetector
      *      compares at runtime, instead of high/low, which ignored the accent band and
      *      derived the per-device ratio threshold from a different feature (2026-10-05).
+     *  6 - a measured latency at or below zero is accepted (it means the hardware timestamps
+     *      over-report, a constant the residual cancels; a vivo 1819 failed at -4 and -19 ms with
+     *      2 to 4 ms residuals), and each phase anchors on the steady output timestamps instead
+     *      of the first one, which shifted whole phases by up to ~45 ms on some phones (2026-12-19).
      */
-    const val GATE_LOGIC_VERSION = 5
+    const val GATE_LOGIC_VERSION = 6
 
 
     // ── Environment (ABORT, not FAIL - user-fixable) ──
@@ -289,8 +293,14 @@ object SelfTestThresholds {
     const val VOLUME_FLOOR_WARN_FRACTION = 1.1f
 
     // ── Speaker path ──
-    /** Plausible acoustic round-trip (emission→capture). Outside → unreliable clock. */
-    const val MIN_LATENCY_MS = 2f
+    /**
+     * Plausible measured round-trip (emission→capture). The floor is below zero on purpose:
+     * both ends are hardware timestamps, and a phone whose output timestamp over-reports reads
+     * a few ms "negative". That is a constant offset the scoring sweep cancels (the residual is
+     * what proves the device), and production subtracts the same constant from the same clocks.
+     * It matches the latency phase's own match window, so any delay it accepts can pass here.
+     */
+    const val MIN_LATENCY_MS = -30f
     const val MAX_LATENCY_MS = 400f
     /**
      * Per-click latency spread above this is *surfaced as a note*, not failed. The scoring

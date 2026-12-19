@@ -292,6 +292,16 @@ fun MetroGnomeApp(
         }
     }
 
+    // Groove Check is about to listen: silence what the app itself is playing, or the check
+    // hears the metronome or the drone (which carries across tabs) as a noisy room.
+    LaunchedEffect(Unit) {
+        com.example.metrognome.audio.selftest.MicCheckQuiet.requests.collect {
+            metronomeVm.stopPlayback()
+            tunerVm.stopDronePreview()
+            if (tunerVm.droneState.value.playing) tunerVm.toggleDrone()
+        }
+    }
+
     CompositionLocalProvider(LocalHaptics provides hapticEngine) {
     Box(modifier = Modifier.fillMaxSize()) {
     // The tab's screen, shared by both navigation layouts below.

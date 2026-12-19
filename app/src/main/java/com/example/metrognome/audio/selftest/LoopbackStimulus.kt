@@ -127,19 +127,20 @@ class LoopbackStimulus(private val sampleRate: Int) {
     }
 
     /**
-     * Try to read a fresh output anchor. Returns null until the pipeline has
-     * primed enough for [AudioTrack.getTimestamp] to report a real frame.
+     * Read one output timestamp, or null until the pipeline has primed enough for
+     * [AudioTrack.getTimestamp] to report a real frame. The caller collects these over the
+     * whole phase and anchors on the steady ones ([OutputAnchor]), never on the first.
      *
      * The hardware timestamp's nanoTime is on CLOCK_MONOTONIC; we fold in the
      * constant MONOTONIC→BOOTTIME offset (stable across a multi-second test with
      * no deep sleep) so emission and capture share one timebase.
      */
-    fun tryAnchor(): Anchor? {
+    internal fun readTimestamp(): OutputAnchor.Sample? {
         val t = track ?: return null
         val ts = AudioTimestamp()
-        if (!t.getTimestamp(ts) || ts.framePosition <= 0L) return null
-        val bootNanos = ts.nanoTime + monotonicToBootOffsetNanos()
-        return Anchor(ts.framePosition, bootNanos)
+        val ok = runCatching { t.getTimestamp(ts) }.getOrDefault(false)
+        if (!ok || ts.framePosition <= 0L) return null
+        return OutputAnchor.Sample(ts.framePosition, ts.nanoTime + monotonicToBootOffsetNanos())
     }
 
     /** Emission instant (BOOTTIME ms, fractional) of [frame], given an [anchor]. */

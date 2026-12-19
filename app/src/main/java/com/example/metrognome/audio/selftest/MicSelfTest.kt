@@ -9,6 +9,7 @@ import android.media.AudioTimestamp
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.SystemClock
+import android.util.Log
 import androidx.annotation.RequiresPermission
 import androidx.core.content.ContextCompat
 import android.media.AudioManager
@@ -157,6 +158,9 @@ class MicSelfTest(context: Context) {
     private suspend fun runPhases(route: AudioRoute, notes: ArrayList<NoteCode>, stim: LoopbackStimulus) {
         // ── Phase 1: environment ────────────────────────────────────────────────
         val volFraction = systemVolumeFraction()
+        // The overlay asked the app to stop its own metronome and drone (MicCheckQuiet); the
+        // drone fades out rather than cutting, so let it finish before the room is measured.
+        delay(QUIET_SETTLE_MS.milliseconds)
         val ambient = profileAmbient()
         if (ambient > SelfTestThresholds.MAX_AMBIENT_FLOOR) {
             stim.release()
@@ -756,15 +760,40 @@ class MicSelfTest(context: Context) {
         // before we got here, so nothing is mid-capture.
         synchronized(captured) { captured.clear() }
         if (!stim.playPlan(events, totalFrames)) return null
-        var anchor: LoopbackStimulus.Anchor? = null
+        // Every timestamp the track reports during the phase, anchored on the steady ones
+        // (see OutputAnchor): the first report, which this used to keep, can sit tens of ms off.
+        val samples = ArrayList<OutputAnchor.Sample>()
         var waited = 0L
         val duration = stim.durationMs()
         while (waited < duration + TAIL_MS) {
             delay(POLL_MS.milliseconds)
             waited += POLL_MS
-            if (anchor == null) anchor = stim.tryAnchor()
+            stim.readTimestamp()?.let { samples += it }
         }
-        return anchor
+        val settle = stim.framesForMs(ANCHOR_SETTLE_MS.toFloat()).toLong()
+        val zero = OutputAnchor.frameZeroBootNanos(samples, sampleRate, settle, totalFrames.toLong())
+            ?: return null
+        logAnchor(samples, zero, settle, totalFrames.toLong())
+        return LoopbackStimulus.Anchor(frame = 0L, bootNanos = zero)
+    }
+
+    /**
+     * Logcat line per phase (tag GrooveCheck): how far the first timestamp sat from the steady
+     * anchor, and how much the steady ones wandered. The evidence for the anchor change; read
+     * it with `adb logcat -s GrooveCheck` during a run.
+     */
+    private fun logAnchor(samples: List<OutputAnchor.Sample>, zero: Long, settle: Long, end: Long) {
+        val first = samples.firstOrNull() ?: return
+        val firstZero = first.bootNanos - (first.frame * 1_000_000_000.0 / sampleRate).toLong()
+        val spread = OutputAnchor.steadySpreadMs(samples, sampleRate, settle, end)
+        runCatching {
+            Log.d(
+                "GrooveCheck",
+                "anchor: ${samples.size} reports, first-vs-steady %.2f ms, steady spread %s ms".format(
+                    (firstZero - zero) / 1_000_000.0, spread?.let { "%.2f".format(it) } ?: "n/a",
+                ),
+            )
+        }
     }
 
     // ── Environment helpers ─────────────────────────────────────────────────────
@@ -927,7 +956,11 @@ class MicSelfTest(context: Context) {
         private const val SPACING_MS = 450
         private const val TAIL_MS = 400L
         private const val MATCH_WIN_MS = 80.0
-        private const val LATENCY_MATCH_LO_MS = -30.0
+        private const val LATENCY_MATCH_LO_MS = SelfTestThresholds.MIN_LATENCY_MS.toDouble()
+        /** Output timestamps before this far into a phase are the start-up ones; see [OutputAnchor]. */
+        private const val ANCHOR_SETTLE_MS = 400
+        /** Wait for the app's own sound to fade (drone fade-out) before profiling the room. */
+        private const val QUIET_SETTLE_MS = 400L
 
         private const val LATENCY_CLAPS = 8
         /** Emitted and discarded before the measured claps so the speaker/codec path is warm, not cold. */

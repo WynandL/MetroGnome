@@ -55,6 +55,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.metrognome.audio.selftest.CheckStatus
+import com.example.metrognome.audio.selftest.MicCheckQuiet
 import com.example.metrognome.audio.selftest.MicSelfTest
 import com.example.metrognome.audio.selftest.SelfTestPhase
 import com.example.metrognome.audio.selftest.AudioRoute
@@ -112,13 +113,16 @@ fun MicCheckOverlay(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
-        if (granted) { permissionDenied = false; selfTest.run() }
+        if (granted) { permissionDenied = false; MicCheckQuiet.request(); selfTest.run() }
         else permissionDenied = true
     }
 
     fun start() {
         permissionDenied = false
-        if (hasMic()) selfTest.run() else permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        if (hasMic()) {
+            MicCheckQuiet.request()   // the app's own metronome or drone would read as room noise
+            selfTest.run()
+        } else permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
     }
 
     DisposableEffect(Unit) { onDispose { selfTest.cancel() } }
