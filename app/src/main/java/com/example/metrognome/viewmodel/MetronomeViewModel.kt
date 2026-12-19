@@ -175,15 +175,6 @@ class MetronomeViewModel(app: Application) : AndroidViewModel(app) {
     val practicedEpochDays: StateFlow<Set<Long>> = _practicedEpochDays.asStateFlow()
 
 
-    private val _streakCardExpanded = MutableStateFlow(prefs.getBoolean("streak_card_expanded", false))
-    val streakCardExpanded: StateFlow<Boolean> = _streakCardExpanded.asStateFlow()
-
-    fun toggleStreakCard() {
-        val next = !_streakCardExpanded.value
-        _streakCardExpanded.value = next
-        prefs.edit { putBoolean("streak_card_expanded", next) }
-    }
-
     private var practiceJob: Job? = null
 
     // ── Practice mic pipeline (only live while a mic-enabled practice session runs) ──

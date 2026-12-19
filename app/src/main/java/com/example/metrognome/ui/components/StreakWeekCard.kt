@@ -50,82 +50,8 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Collapsible streak card for MetronomeScreen.
- *
- * Collapsed: a compact 40dp pill showing streak text + animated chevron.
- * Expanded: the pill header + the full seven-day circle grid below.
- *
- * [expanded] and [onToggle] are owned by the ViewModel so state persists
- * across sessions. The circles are drawn by [StreakWeekCard], which is also
- * used stand-alone in SettingsScreen — no duplication.
- */
-@Composable
-fun CollapsibleStreakCard(
-    streak: Int,
-    bestStreak: Int,
-    practicedEpochDays: Set<Long>,
-    expanded: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val chevronAngle by animateFloatAsState(
-        targetValue   = if (expanded) 180f else 0f,
-        animationSpec = tween(220),
-        label         = "chevron",
-    )
-
-    val shape = AppRadius.Inset
-    Column(
-        modifier = modifier
-            .clip(shape)
-            .background(AppColors.card)
-            .border(1.dp, AppColors.goldBorder, shape)
-            .clickable(onClick = onToggle),
-    ) {
-        // ── Collapsed header (always visible) ───────────────────────────────
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            StreakIcon(Modifier.size(15.dp))
-            Spacer(Modifier.width(5.dp))
-            StreakHeaderText(streak = streak, bestStreak = bestStreak, modifier = Modifier.weight(1f))
-            AppIcon(
-                glyph        = AppIcons.ChevronDown,
-                contentDescription = if (expanded) "Collapse streak" else "Expand streak",
-                tint               = AppColors.textSubtle,
-                modifier           = Modifier
-                    .size(18.dp)
-                    .rotate(chevronAngle),
-            )
-        }
-
-        // ── Expandable body ─────────────────────────────────────────────────
-        AnimatedVisibility(
-            visible = expanded,
-            enter   = expandVertically() + fadeIn(tween(180)),
-            exit    = shrinkVertically() + fadeOut(tween(120)),
-        ) {
-            StreakWeekCard(
-                streak             = streak,
-                bestStreak         = bestStreak,
-                practicedEpochDays = practicedEpochDays,
-                modifier           = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 14.dp, end = 14.dp, bottom = 10.dp),
-                showHeader         = false,
-            )
-        }
-    }
-}
-
-/**
- * Full always-expanded week card. Used in SettingsScreen's PracticeStreakCard.
- *
- * Pass [showHeader] = false when embedding inside [CollapsibleStreakCard] to
- * avoid rendering the header twice.
+ * The practice streak's week card, shown on the Rhythm tab (PracticeStreakCard). Home's
+ * collapsible strip was removed on 2026-12-19 (almost no one was building a streak).
  */
 @Composable
 fun StreakWeekCard(

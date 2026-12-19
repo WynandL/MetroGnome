@@ -105,7 +105,6 @@ import kotlinx.coroutines.launch
 import com.example.metrognome.presets.BpmPreset
 import com.example.metrognome.ui.components.AdBannerView
 import com.example.metrognome.ui.dialogs.DialogCloseButton
-import com.example.metrognome.ui.components.CollapsibleStreakCard
 import com.example.metrognome.ui.components.GnomeCanvas
 import com.example.metrognome.ui.components.PresetChipsRow
 import com.example.metrognome.ui.components.metro_items.METRO_ITEM_REGISTRY
@@ -147,10 +146,6 @@ fun MetronomeScreen(
     val isPracticeActive by vm.isPracticeActive.collectAsStateWithLifecycle()
     val practiceSecondsRemaining by vm.practiceSecondsRemaining.collectAsStateWithLifecycle()
     val practiceGoalSeconds by vm.practiceGoalSeconds.collectAsStateWithLifecycle()
-    val practiceStreak by vm.practiceStreak.collectAsStateWithLifecycle()
-    val bestStreak by vm.bestStreak.collectAsStateWithLifecycle()
-    val practicedEpochDays by vm.practicedEpochDays.collectAsStateWithLifecycle()
-    val streakCardExpanded by vm.streakCardExpanded.collectAsStateWithLifecycle()
     val pendingPracticeResult by vm.pendingPracticeResult.collectAsStateWithLifecycle()
 
     val gnoteCount by vm.gnoteCount.collectAsStateWithLifecycle()
@@ -474,8 +469,7 @@ fun MetronomeScreen(
 
         SecondaryControlsRow(
             subdivision = subdivisionStatus,
-            onSubdivision = {
-                val next = subdivisionStatus.chosen.next()
+            onSubdivision = { next ->
                 vm.setSubdivision(next, source = "home")
                 val status = vm.subdivisionStatusIf(next)
                 val msg = when {
@@ -564,19 +558,11 @@ fun MetronomeScreen(
                     .background(AppColors.background)
                     .padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 4.dp)
             )
-        } else if (bestStreak > 0 || practicedEpochDays.isNotEmpty()) {
-            CollapsibleStreakCard(
-                streak             = practiceStreak,
-                bestStreak         = bestStreak,
-                practicedEpochDays = practicedEpochDays,
-                expanded           = streakCardExpanded,
-                onToggle           = { vm.toggleStreakCard() },
-                modifier           = Modifier
-                    .fillMaxWidth()
-                    .background(AppColors.background)
-                    .padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
-            )
         }
+        // No streak card on Home (2026-12-19). GA4, 28 days to 12-18: 3 of 734 users completed a
+        // Practice session and 15 a Speed Trainer one, about one each, so almost no one was
+        // building a streak, while everyone who had practised once kept a "Best: 1 day, practice
+        // today to restart" strip for good, under Metro. The streak lives on the Rhythm tab.
 
         if (presets.isNotEmpty()) {
             PresetChipsRow(
@@ -806,7 +792,11 @@ fun MetronomeScreen(
             !isPlaying && !isPracticeActive &&
             trainerState is TrainerSessionState.Idle &&
             pendingPracticeResult == null && pendingWhatsNew == null &&
-            unlockQueue.isEmpty() && !showMicCheck
+            unlockQueue.isEmpty() && !showMicCheck &&
+            // Any dialog or full-screen overlay (the sound and meter stages, the Gnotes info,
+            // the More tray): the stages are drawn before this card in Home's Box, so without
+            // this the card sat on top of an open stage, counted as seen.
+            !com.example.metrognome.ui.overlays.ModalPresence.anyOpen
         // One appearance per session. Once the card has been on screen, anything that takes
         // it away (starting the metronome, even mid "Thank you", an overlay, leaving the
         // tab) spends it until the next launch. Before this it came back on every stop and
@@ -894,7 +884,7 @@ private fun BpmStepperRow(
 @Composable
 private fun SecondaryControlsRow(
     subdivision: com.example.metrognome.viewmodel.SubdivisionStatus,
-    onSubdivision: () -> Unit,
+    onSubdivision: (com.example.metrognome.audio.metronome.subdivision.Subdivision) -> Unit,
     isMuted: Boolean,
     keepScreenOn: Boolean,
     isOnSavedPreset: Boolean,
@@ -914,9 +904,10 @@ private fun SecondaryControlsRow(
     ) {
         // Placeholder home for the subdivision key (2026-11-23): beside the other playing
         // switches until the dev settles where it lives. The meter stage has the full row.
-        com.example.metrognome.ui.subdivision.SubdivisionKey(
+        com.example.metrognome.ui.subdivision.SubdivisionTrayKey(
             status = subdivision,
-            onClick = onSubdivision,
+            onChoose = onSubdivision,
+            quiet = isPracticeActive || isTrainerActive,
             modifier = Modifier.weight(1f).height(44.dp)
         )
         CompactIconChip(
@@ -949,10 +940,10 @@ private fun SecondaryControlsRow(
             items = listOf(
                 HomeMoreItem(
                     label = "Screen",
-                    caption = if (keepScreenOn) "Stays on" else "Sleeps as usual",
-                    allCaptions = listOf("Stays on", "Sleeps as usual"),
+                    caption = if (keepScreenOn) "Stays on" else "Sleeps",
+                    allCaptions = listOf("Stays on", "Sleeps"),
                     icon = if (keepScreenOn) AppIcons.Sun else AppIcons.Moon,
-                    active = keepScreenOn,
+                    on = keepScreenOn,
                     contentDescription = "Keep screen on",
                     onClick = onToggleScreenOn,
                 ),
@@ -961,12 +952,14 @@ private fun SecondaryControlsRow(
                     caption = if (isMuted) "Muted" else "On",
                     allCaptions = listOf("Muted", "On"),
                     icon = if (isMuted) AppIcons.VolumeOff else AppIcons.VolumeUp,
-                    active = isMuted,
-                    contentDescription = if (isMuted) "Unmute" else "Mute",
+                    on = !isMuted,
+                    alert = isMuted,
+                    contentDescription = "Sound",
                     onClick = onToggleMute,
                 ),
             ),
             badge = isMuted,
+            quiet = isPracticeActive || isTrainerActive,
             // A fixed 48 dp, the platform's minimum touch size: as a share of the row it came
             // to ~42 dp on a 360 dp phone, the key still drew at 48 dp and spilled past its
             // slot, so the gap to its left shrank and it overhung the row's right edge.

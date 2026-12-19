@@ -34,9 +34,9 @@ import com.example.metrognome.viewmodel.SubdivisionStatus
 
 /*
  * The two ways to set the subdivision, from one file so they say the same thing:
- * - SubdivisionKey: Home's key (beside preset, practice, trainer and the more key); a tap
- *   steps Off, 2, 3, 4, Off. Its mark is the beat split into dots, a large one for the beat
- *   and a small one per sub-tick, so it needs no word and no note character.
+ * - SubdivisionTrayKey (SubdivisionTray.kt): Home's key, a tray of Off, 2, 3, 4; one tap
+ *   picks. Its mark (SubdivisionMark, here) is the beat split into dots, a large one for the
+ *   beat and a small one per sub-tick, so it needs no word and no note character.
  * - SubdivisionChips: the four choices as chips (the meter stage's SUBDIVISION line, whose
  *   hint line says why it pauses); SubdivisionRow wraps them with a label and a caption.
  * Both read SubdivisionStatus (MetronomeViewModel), which mirrors the engine's own rule.
@@ -51,37 +51,9 @@ fun SubdivisionStatus.caption(): String = when {
     else -> "${chosen.clicks} clicks per beat"
 }
 
-@Composable
-fun SubdivisionKey(
-    status: SubdivisionStatus,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val on = status.chosen != Subdivision.OFF
-    RaisedControl(
-        onClick = onClick,
-        shape = AppRadius.Inset,
-        tint = if (on) AppColors.primaryPurple else AppColors.surfaceVariant,
-        modifier = modifier.semantics {
-            contentDescription = "Subdivision"
-            stateDescription = if (on) status.chosen.label else "Off"
-        },
-    ) {
-        SubdivisionMark(
-            clicks = status.chosen.clicks,
-            color = when {
-                !on -> AppColors.textMuted
-                status.sounding -> AppColors.gold
-                else -> AppColors.textDim   // held: the setting shows, quietly
-            },
-            modifier = Modifier.align(Alignment.Center).size(width = 30.dp, height = 20.dp),
-        )
-    }
-}
-
 /** The beat as one large dot and [clicks] - 1 small ones after it, centred. */
 @Composable
-private fun SubdivisionMark(clicks: Int, color: Color, modifier: Modifier = Modifier) {
+internal fun SubdivisionMark(clicks: Int, color: Color, modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val big = 3.2.dp.toPx()
         val small = 2.dp.toPx()
