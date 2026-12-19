@@ -100,6 +100,14 @@ object MicCheckReporter {
         "scoring"              to r.scoring.name,
         "mean_abs_residual_ms" to r.meanAbsResidualMs.cloud(),
         "p95_abs_residual_ms"  to r.p95AbsResidualMs.cloud(),
+        // Field evidence (2026-12-19, gate logic 6): bias vs scatter, click leaks among the
+        // false positives, per-phase anchor behaviour, and the constant this run replaces.
+        "mean_residual_ms"          to r.meanResidualMs.cloud(),
+        "false_positives_on_click"  to r.falsePositivesOnClick,
+        "anchor_first_vs_steady_ms" to r.anchorFirstVsSteadyMs.map { it.cloud() },
+        "anchor_spread_ms"          to r.anchorSpreadMs.map { it.cloud() },
+        "previous_latency_ms"       to r.previousLatencyMs.cloud(),
+        "previous_gate_version"     to r.previousGateVersion,
 
         // ── Context ──
         // Codes only (e.g. "D2") to keep rows short and scannable side by side -

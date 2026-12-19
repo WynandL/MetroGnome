@@ -171,6 +171,19 @@ data class SelfTestReport(
     val latencyDetail: LatencyDetail? = null,
     val discPairs: Int = 0,
     val scoringTrials: Int = 0,
+
+    // ── Field evidence added 2026-12-19 (report only; nothing here grades) ──
+    /** Signed mean residual: a constant that sits early or late shows as a bias, scatter as ~0. */
+    val meanResidualMs: Float? = null,
+    /** False positives landing on a click's arrival: the click leaking as a clap, not room noise. */
+    val falsePositivesOnClick: Int? = null,
+    /** Per phase: how far the first output timestamp sat from the steady anchor (see [OutputAnchor]). */
+    val anchorFirstVsSteadyMs: List<Float> = emptyList(),
+    /** Per phase: max - min of the steady timestamps' implied frame-0 times; null when too few. */
+    val anchorSpreadMs: List<Float?> = emptyList(),
+    /** The latency this device had stored before the run, and the gate logic that stored it. */
+    val previousLatencyMs: Float? = null,
+    val previousGateVersion: Int? = null,
 ) {
     /**
      * The graded believability outcome. ABORT is reported through [verdict], not here;

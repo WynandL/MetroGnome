@@ -132,6 +132,10 @@ class SelfTestCalibrationStore(context: Context) {
      * evidence wins - and remembers the FAIL so the UI can say so instead of looking
      * like the test was never run.
      */
+    /** The [SelfTestThresholds.GATE_LOGIC_VERSION] the stored outcome was measured with, or null. */
+    val gateVersion: Int?
+        get() = if (prefs.contains(KEY_GATE_VERSION)) prefs.getInt(KEY_GATE_VERSION, 0) else null
+
     fun recordFailure() {
         prefs.edit {
             remove(KEY_LATENCY_MS)

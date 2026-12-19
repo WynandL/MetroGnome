@@ -78,6 +78,11 @@ class MicSelfTest(context: Context) {
     // Captured, classified onsets across the whole run, on the BOOTTIME ms base.
     private val captured = Collections.synchronizedList(ArrayList<CapOnset>())
 
+    /** Per phase (latency, discrimination, scoring), for the report; see [logAnchor]. */
+    private val anchorStats = Collections.synchronizedList(ArrayList<Pair<Float, Float?>>())
+    private var previousLatencyMs: Float? = null
+    private var previousGateVersion: Int? = null
+
     @Volatile private var normalizedRms = 0f
     @Volatile private var overrunSeen = false
 
@@ -100,6 +105,11 @@ class MicSelfTest(context: Context) {
         // otherwise the UI keeps showing the old report card while the new run is
         // already executing underneath it (the "Run Again does nothing" bug).
         _state.value = SelfTestUiState(running = true, phase = SelfTestPhase.ENVIRONMENT, statusLine = "Starting...")
+        anchorStats.clear()
+        SelfTestCalibrationStore(appContext).let {
+            previousLatencyMs = it.latencyMs
+            previousGateVersion = it.gateVersion
+        }
         val s = CoroutineScope(Dispatchers.Default + SupervisorJob())
         scope = s
         s.launch { execute() }
@@ -312,6 +322,12 @@ class MicSelfTest(context: Context) {
             ),
             discPairs = DISC_PAIRS,
             scoringTrials = SCORING_REPS * SCORING_OFFSETS_MS.size,
+            meanResidualMs = scoring.meanResidual,
+            falsePositivesOnClick = scoring.falsePositivesOnClick,
+            anchorFirstVsSteadyMs = synchronized(anchorStats) { anchorStats.map { it.first } },
+            anchorSpreadMs = synchronized(anchorStats) { anchorStats.map { it.second } },
+            previousLatencyMs = previousLatencyMs,
+            previousGateVersion = previousGateVersion,
         )
 
         persistAndPublish(report, latencyMs, route)
@@ -323,6 +339,15 @@ class MicSelfTest(context: Context) {
      * that is not a good fit; ABORT/PENDING are transient and leave stored state alone.
      */
     private fun persistAndPublish(report: SelfTestReport, latencyMs: Float?, route: AudioRoute) {
+        runCatching {
+            Log.d(
+                "GrooveCheck",
+                "result: ${report.verdict}/${report.grade} latency=${report.latencyMs} " +
+                    "meanAbs=${report.meanAbsResidualMs} mean=${report.meanResidualMs} " +
+                    "p95=${report.p95AbsResidualMs} fp=${report.falsePositives} fpOnClick=${report.falsePositivesOnClick} " +
+                    "previous=${report.previousLatencyMs}@${report.previousGateVersion}",
+            )
+        }
         val store = SelfTestCalibrationStore(appContext)
         when (report.verdict) {
             CheckStatus.PASS -> if (latencyMs != null) {
@@ -578,6 +603,8 @@ class MicSelfTest(context: Context) {
         val falsePositives: Int,
         val meanAbsResidual: Float?,
         val p95AbsResidual: Float?,
+        val meanResidual: Float? = null,
+        val falsePositivesOnClick: Int? = null,
     )
 
     /**
@@ -630,7 +657,14 @@ class MicSelfTest(context: Context) {
             }
         }
         val falsePositives = (claps.size - used.size).coerceAtLeast(0)
-        val residuals = points.mapNotNull { it.residualMs?.let { r -> abs(r) } }
+        // An unmatched onset within CLICK_LEAK_WINDOW_MS of a click's arrival is the click
+        // itself passing as a clap; anything else is the room. Report only.
+        val clickArrivals = trials.map { (beat, _) -> stim.emissionBootMs(beat, anchor) + latencyMs }
+        val falsePositivesOnClick = claps.indices.filter { it !in used }.count { i ->
+            clickArrivals.any { abs(claps[i].bootMs - it) <= CLICK_LEAK_WINDOW_MS }
+        }
+        val signed = points.mapNotNull { it.residualMs }
+        val residuals = signed.map { abs(it) }
         val recall = hits.toFloat() / trials.size
 
         // Coverage split: claps clear of the beat must be caught (the real gate); misses
@@ -650,6 +684,8 @@ class MicSelfTest(context: Context) {
             falsePositives = falsePositives,
             meanAbsResidual = residuals.takeIf { it.isNotEmpty() }?.average()?.toFloat(),
             p95AbsResidual = residuals.takeIf { it.isNotEmpty() }?.let { p95(it) },
+            meanResidual = signed.takeIf { it.isNotEmpty() }?.average()?.toFloat(),
+            falsePositivesOnClick = falsePositivesOnClick,
         )
     }
 
@@ -786,6 +822,7 @@ class MicSelfTest(context: Context) {
         val first = samples.firstOrNull() ?: return
         val firstZero = first.bootNanos - (first.frame * 1_000_000_000.0 / sampleRate).toLong()
         val spread = OutputAnchor.steadySpreadMs(samples, sampleRate, settle, end)
+        anchorStats += ((firstZero - zero) / 1_000_000.0).toFloat() to spread?.toFloat()
         runCatching {
             Log.d(
                 "GrooveCheck",
@@ -959,6 +996,8 @@ class MicSelfTest(context: Context) {
         private const val LATENCY_MATCH_LO_MS = SelfTestThresholds.MIN_LATENCY_MS.toDouble()
         /** Output timestamps before this far into a phase are the start-up ones; see [OutputAnchor]. */
         private const val ANCHOR_SETTLE_MS = 400
+        /** An unmatched onset this close to a click's arrival counts as the click leaking (report only). */
+        private const val CLICK_LEAK_WINDOW_MS = 40.0
         /** Wait for the app's own sound to fade (drone fade-out) before profiling the room. */
         private const val QUIET_SETTLE_MS = 400L
 
